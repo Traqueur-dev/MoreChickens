@@ -199,6 +199,13 @@ public class ChickenManagerImpl implements ChickenManager {
         return data.has(Keys.TYPE) ? this.read(data, item.getItemMeta().customName()) : Optional.empty();
     }
 
+    /**
+     * Same as {@code get(item).isPresent()}, but fast: a machine asks at each click and at each move of a hopper.
+     */
+    public boolean isChicken(@Nullable ItemStack item) {
+        return item != null && !item.isEmpty() && item.getPersistentDataContainer().has(Keys.TYPE);
+    }
+
     @Override
     public ItemStack item(ChickenData data) {
         Component type = Text.parse(data.type().displayName());

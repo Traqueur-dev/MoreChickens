@@ -14,6 +14,14 @@ The plugin is being written, and there is no release yet.
 
 ## Build from source
 
+The plugin uses [Ingenia](https://github.com/Traqueur-dev/Ingenia), which is not on Maven Central yet. Run this in a copy of its repository first, with Java 21 and Java 25 installed:
+
+```
+./gradlew publishToMavenLocal
+```
+
+Then, in this repository:
+
 ```
 ./gradlew build
 ```

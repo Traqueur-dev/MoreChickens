@@ -109,7 +109,8 @@ public class ChickenListener implements Listener {
         }).orElse(false);
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    // After Ingenia, which cancels the click on a machine: the chicken in the hand must stay there
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onInteract(PlayerInteractEvent event) {
         Player player = event.getPlayer();
         if (event.getAction().isRightClick() && this.isSecondClick(player, event.getHand())) {

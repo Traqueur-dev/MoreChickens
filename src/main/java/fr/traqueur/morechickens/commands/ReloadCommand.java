@@ -31,7 +31,7 @@ public class ReloadCommand extends CommandDefinition<CommandSender> {
             return;
         }
 
-        this.plugin.reloadRecipes();
+        this.plugin.reloadFiles();
         this.plugin.chickens().refreshAll();
         Messages.RELOAD_SUCCESS.send(context.sender());
     }

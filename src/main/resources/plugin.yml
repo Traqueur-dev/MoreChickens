@@ -30,6 +30,11 @@ permissions:
     default: op
     children:
       morechickens.command.help: true
+  morechickens.command.machine:
+    description: Give machines
+    default: op
+    children:
+      morechickens.command.help: true
   morechickens.command.reload:
     description: Reload the configuration
     default: op

@@ -1,6 +1,7 @@
 package fr.traqueur.morechickens.listeners;
 
 import fr.traqueur.morechickens.chickens.ChickenManagerImpl;
+import fr.traqueur.morechickens.machines.ChickenMachines;
 import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.Crafter;
@@ -16,9 +17,9 @@ import org.bukkit.inventory.Recipe;
 import java.util.Arrays;
 
 /**
- * Keeps the chickens and the catcher from being used in a recipe of Minecraft as the item they are made of.
+ * Keeps the chickens, the catcher and the machines from being used in a recipe of Minecraft as the item they are made of.
  */
-public record CraftingListener(ChickenManagerImpl chickens) implements Listener {
+public record CraftingListener(ChickenManagerImpl chickens, ChickenMachines machines) implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onPrepare(PrepareItemCraftEvent event) {
@@ -45,6 +46,8 @@ public record CraftingListener(ChickenManagerImpl chickens) implements Listener 
     }
 
     private boolean hasOwnItem(ItemStack[] grid) {
-        return Arrays.stream(grid).anyMatch(item -> this.chickens.isCatcher(item) || this.chickens.get(item).isPresent());
+        return Arrays.stream(grid).anyMatch(item -> this.chickens.isCatcher(item)
+                || this.chickens.isChicken(item)
+                || this.machines.isMachine(item));
     }
 }

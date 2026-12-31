@@ -26,6 +26,9 @@ public enum Messages implements Loadable {
     CATCHER_COMMAND_DESC("<gray>Gives a chicken catcher to a player."),
     CATCHER_COMMAND_SUCCESS("<green>Successfully given a chicken catcher to %player%!"),
 
+    MACHINE_COMMAND_DESC("<gray>Gives a machine to a player."),
+    MACHINE_COMMAND_SUCCESS("<green>Successfully given %machine% to %player%!"),
+
     INFO_COMMAND_DESC("<gray>Shows the chicken you look at, or the one in your hand."),
     INFO_COMMAND_RESULT("<gold>%chicken% <gray>(%type%, tier %tier%)<newline><gray>Growth <white>%growth%<gray>, gain <white>%gain%<gray>, strength <white>%strength%<newline><gray>Parents: <white>%parents%"),
     /** The parents of a type that has none. */
