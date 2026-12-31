@@ -10,21 +10,29 @@ import java.util.concurrent.ThreadLocalRandom;
 /**
  * The file {@code config.yml}.
  *
- * @param debug        whether the details are written in the log file
- * @param catcher      the chicken catcher
- * @param chickenItem  the item of a caught chicken
- * @param layInWorld   whether the chickens of the world lay their resource instead of eggs
- * @param naturalSpawn whether the types with {@code spawn} appear in nature
- * @param layTime      how long a chicken takes to lay in a roost
- * @param gain         how many items a chicken lays in a roost
+ * @param debug         whether the details are written in the log file
+ * @param catcher       the chicken catcher
+ * @param chickenItem   the item of a caught chicken
+ * @param layInWorld    whether the chickens of the world lay their resource instead of eggs
+ * @param naturalSpawn  whether the types with {@code spawn} appear in nature
+ * @param layTime       the ticks between two layings in a roost, and between two births in a breeder
+ * @param gain          how many items a chicken lays in a roost
+ * @param statsPerBirth what a child gets on top of the stats of its parents, when all three have the same type
  */
 public record GlobalSettings(boolean debug,
                              Catcher catcher,
                              ItemSettings chickenItem,
                              boolean layInWorld,
                              boolean naturalSpawn,
-                             LayTime layTime,
-                             List<Gain> gain) implements Loadable {
+                             Range layTime,
+                             List<Gain> gain,
+                             Range statsPerBirth) implements Loadable {
+
+    public GlobalSettings {
+        if (layTime.min() < 1) {
+            throw new IllegalArgumentException("'lay-time' must be at least 1");
+        }
+    }
 
     /**
      * The chicken catcher.
@@ -35,14 +43,14 @@ public record GlobalSettings(boolean debug,
     public record Catcher(ItemSettings item, @Min(1) int durability) implements Loadable {}
 
     /**
-     * The ticks between two layings, for one chicken of tier 1 and of growth 1. A new time is drawn after each laying.
+     * A number drawn each time.
      *
-     * @param min the shortest time
-     * @param max the longest time
+     * @param min the lowest one
+     * @param max the highest one
      */
-    public record LayTime(@Min(1) int min, int max) implements Loadable {
+    public record Range(@Min(0) int min, int max) implements Loadable {
 
-        public LayTime {
+        public Range {
             if (max < min) {
                 throw new IllegalArgumentException("'max' is lower than 'min'");
             }

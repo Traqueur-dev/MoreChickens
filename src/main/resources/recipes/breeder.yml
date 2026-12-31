@@ -1,0 +1,17 @@
+type: shaped
+
+category: misc
+
+pattern:
+  - "WWW"
+  - "WSW"
+  - "HHH"
+
+result:
+  item: "morechickens:breeder"
+  amount: 1
+
+ingredients:
+  W: "#planks"
+  S: wheat_seeds
+  H: hay_block

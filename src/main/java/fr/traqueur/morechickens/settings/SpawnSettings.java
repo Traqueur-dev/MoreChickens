@@ -45,7 +45,7 @@ public record SpawnSettings(@DefaultEmpty List<String> biomes,
         }
     }
 
-    private static void checkPercentage(double chance) {
+    static void checkPercentage(double chance) {
         // Written this way to refuse NaN too
         if (!(chance > 0 && chance <= 100)) {
             throw new IllegalArgumentException("'chance' is a percentage, above 0 and up to 100");

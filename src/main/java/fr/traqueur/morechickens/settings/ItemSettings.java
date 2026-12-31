@@ -49,7 +49,10 @@ public record ItemSettings(String material,
         return item;
     }
 
-    static Material material(String name) {
+    /**
+     * @throws IllegalArgumentException if there is no such item
+     */
+    public static Material material(String name) {
         Material material = Material.matchMaterial(name);
         if (material == null || !material.isItem() || material.isAir()) {
             throw new IllegalArgumentException("unknown item '" + name + "'");

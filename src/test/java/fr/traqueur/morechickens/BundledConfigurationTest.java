@@ -18,6 +18,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -36,6 +37,7 @@ class BundledConfigurationTest {
 
         assertMaterial(settings.catcher().item().material());
         assertMaterial(settings.chickenItem().material());
+        assertEquals(List.of(1, 1, 2, 2, 3), Stream.of(1, 4, 5, 9, 10).map(settings::items).toList());
     }
 
     @Test
@@ -67,6 +69,9 @@ class BundledConfigurationTest {
         assertThrows(StructuraException.class, () -> chicken("spawn: { flock: { chance: 2, min: 5, max: 3 } }"));
         assertThrows(StructuraException.class, () -> chicken("parents: [flint]"));
         assertThrows(StructuraException.class, () -> chicken("time: 0"));
+        assertDoesNotThrow(() -> chicken("parents: [flint, white]\nchance: 20"));
+        assertThrows(StructuraException.class, () -> chicken("parents: [flint, white]\nchance: 101"));
+        assertThrows(StructuraException.class, () -> chicken("chance: 20"));
         assertThrows(StructuraException.class, () -> chicken("item-model: 'my pack:iron'"));
         assertThrows(StructuraException.class, () -> Structura.parse("{ type: normal, display-name: Chicken, lays: { material: EGG }, model: chicken }", ChickenSettings.class));
         assertThrows(StructuraException.class, () -> Structura.parse("{ type: my iron, display-name: Iron, lays: { material: EGG } }", ChickenSettings.class));

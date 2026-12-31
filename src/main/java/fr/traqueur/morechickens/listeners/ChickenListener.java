@@ -22,6 +22,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.entity.EntityBreedEvent;
 import org.bukkit.event.entity.EntityDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -32,7 +33,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Catches, releases and teaches the chickens, and changes what they lay.
+ * Catches, releases, teaches and breeds the chickens, and changes what they lay.
  */
 public class ChickenListener implements Listener {
 
@@ -146,6 +147,15 @@ public class ChickenListener implements Listener {
     // The client goes on with the off hand when the main hand did nothing for it: this click must do nothing else
     private boolean isSecondClick(Player player, EquipmentSlot hand) {
         return hand == EquipmentSlot.OFF_HAND && Bukkit.getCurrentTick() - this.clicks.getOrDefault(player, -10) <= 2;
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBreed(EntityBreedEvent event) {
+        if (event.getEntity() instanceof Chicken child
+                && event.getMother() instanceof Chicken mother && event.getFather() instanceof Chicken father) {
+            this.chickens.breed(this.chickens.get(mother), this.chickens.get(father), child.getLocation())
+                    .ifPresentOrElse(data -> this.chickens.set(child, data), () -> event.setCancelled(true));
+        }
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
