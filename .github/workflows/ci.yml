@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Traqueur-dev/Ingenia
-          ref: f61361972bc3efa0d54dc25d1efa2d20e806a950
+          ref: eb97d6848ae79853dc0d4d6ac43d9e7368a80755
           path: build/ingenia
       - name: Build Ingenia
         working-directory: build/ingenia

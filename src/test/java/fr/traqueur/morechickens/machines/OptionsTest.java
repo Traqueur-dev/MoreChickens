@@ -1,6 +1,7 @@
 package fr.traqueur.morechickens.machines;
 
 import fr.traqueur.morechickens.settings.BreederOptions;
+import fr.traqueur.morechickens.settings.CollectorOptions;
 import fr.traqueur.morechickens.settings.RoostOptions;
 import fr.traqueur.structura.api.Loadable;
 import org.bukkit.configuration.InvalidConfigurationException;
@@ -20,6 +21,7 @@ class OptionsTest {
         assertEquals(1, read("", RoostOptions.class).speed());
         assertEquals(2, read("speed: 2", RoostOptions.class).speed());
         assertEquals(new BreederOptions(1, List.of("wheat_seeds"), 2), read("seeds: [wheat_seeds]", BreederOptions.class));
+        assertEquals(new CollectorOptions(List.of("roost"), 4, 3, 27, 1), read("from: [roost]", CollectorOptions.class));
     }
 
     @Test
@@ -28,6 +30,8 @@ class OptionsTest {
             assertRefused("spe", options, RoostOptions.class);
         }
         assertRefused("seeds", "speed: 1", BreederOptions.class);
+        assertRefused("from", "radius: 4", CollectorOptions.class);
+        assertRefused("radius", "from: [roost]\nradius: 100", CollectorOptions.class);
         assertRefused("seeds-per-birth", "seeds: [wheat_seeds]\nseeds-per-birth: 0", BreederOptions.class);
     }
 

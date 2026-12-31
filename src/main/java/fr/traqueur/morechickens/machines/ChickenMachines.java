@@ -5,6 +5,7 @@ import fr.traqueur.ingenia.api.MachineLoader;
 import fr.traqueur.ingenia.api.MachineType;
 import fr.traqueur.morechickens.chickens.ChickenManagerImpl;
 import fr.traqueur.morechickens.settings.BreederOptions;
+import fr.traqueur.morechickens.settings.CollectorOptions;
 import fr.traqueur.morechickens.settings.RoostOptions;
 import fr.traqueur.structura.api.Loadable;
 import fr.traqueur.structura.api.Structura;
@@ -17,22 +18,34 @@ import org.yaml.snakeyaml.Yaml;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.TreeSet;
 
 /**
- * The machines of the {@code machines} folder. Their {@code processor} makes them a {@code roost} or a {@code breeder}.
+ * The machines of the {@code machines} folder. Their {@code processor} makes them a {@code roost}, a {@code breeder}
+ * or a {@code collector}.
  */
 public final class ChickenMachines {
 
+    private final Plugin plugin;
     private final Ingenia ingenia;
     private final MachineLoader loader;
+    // The machines that the collectors empty
+    private final Set<String> collected = new TreeSet<>();
     private List<MachineType> types = List.of();
 
     public ChickenMachines(Plugin plugin, ChickenManagerImpl chickens) {
+        this.plugin = plugin;
         this.ingenia = Ingenia.create(plugin);
         this.ingenia.registerProcessor("roost", options ->
                 new RoostProcessor(chickens, readOptions(options, RoostOptions.class)));
         this.ingenia.registerProcessor("breeder", options ->
                 new BreederProcessor(chickens, readOptions(options, BreederOptions.class)));
+        this.ingenia.registerProcessor("collector", options -> {
+            CollectorOptions collector = readOptions(options, CollectorOptions.class);
+            this.collected.addAll(collector.from());
+            return new CollectorProcessor(this.ingenia, collector);
+        });
         this.loader = this.ingenia.createLoader().addFolder("machines");
     }
 
@@ -54,7 +67,11 @@ public final class ChickenMachines {
      * Reads the files, the first time or again. The machines already placed follow and keep their items.
      */
     public void load() {
+        this.collected.clear();
         this.types = this.loader.load().loaded();
+        this.ids().forEach(this.collected::remove);
+        this.collected.forEach(id ->
+                this.plugin.getSLF4JLogger().warn("The collectors empty '{}', which is not a machine of the folder machines", id));
     }
 
     public Optional<MachineType> get(String id) {
