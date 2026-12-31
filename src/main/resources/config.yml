@@ -1,0 +1,23 @@
+debug: false
+
+catcher:
+  item:
+    material: STICK
+    name: "<gold>Chicken Catcher"
+  # How many chickens it catches
+  durability: 64
+
+chicken-item:
+  material: PAPER
+  item-model: chicken_spawn_egg
+  name: "%chicken%"
+  lore:
+    - "<gray>Growth <white>%growth%"
+    - "<gray>Gain <white>%gain%"
+    - "<gray>Strength <white>%strength%"
+
+# The chickens of the world lay their resource, as often as eggs. With false, they lay eggs
+lay-in-world: true
+
+# The chickens with "spawn" appear in nature
+natural-spawn: true

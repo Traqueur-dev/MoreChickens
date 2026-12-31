@@ -1,0 +1,17 @@
+type: shaped
+
+category: misc
+
+pattern:
+  - "E"
+  - "S"
+  - "F"
+
+result:
+  item: "morechickens:catcher"
+  amount: 1
+
+ingredients:
+  E: egg
+  S: stick
+  F: feather

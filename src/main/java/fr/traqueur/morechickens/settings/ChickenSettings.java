@@ -1,0 +1,44 @@
+package fr.traqueur.morechickens.settings;
+
+import fr.traqueur.structura.annotations.Options;
+import fr.traqueur.structura.annotations.defaults.DefaultEmpty;
+import fr.traqueur.structura.annotations.validation.Pattern;
+import fr.traqueur.structura.api.Loadable;
+import org.bukkit.Material;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+
+/**
+ * A type of chicken in {@code chickens.yml}.
+ *
+ * @param type        the id
+ * @param displayName the name in MiniMessage
+ * @param lays        the item it lays
+ * @param spawn       how it appears in nature, or null
+ * @param taughtBy    the item that turns a normal chicken into this type, or null
+ * @param parents     the two types to breed to get this one, or an empty list
+ * @param itemModel   the model of its item, or null for the one of {@code config.yml}
+ */
+public record ChickenSettings(@Pattern(value = "[A-Za-z0-9_.+-]+", message = "a type only has letters, digits and _ - . +") String type,
+                              String displayName,
+                              ItemSettings lays,
+                              @Options(optional = true) @Nullable SpawnSettings spawn,
+                              @Options(optional = true) @Nullable String taughtBy,
+                              @DefaultEmpty List<String> parents,
+                              @Options(optional = true) @Nullable String itemModel) implements Loadable {
+
+    public ChickenSettings {
+        if (!parents.isEmpty() && parents.size() != 2) {
+            throw new IllegalArgumentException("'parents' needs two types");
+        }
+        ItemSettings.checkModel(itemModel);
+    }
+
+    /**
+     * @throws IllegalArgumentException if there is no such item
+     */
+    public Material teacher() {
+        return ItemSettings.material(this.taughtBy);
+    }
+}
