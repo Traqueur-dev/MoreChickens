@@ -48,6 +48,10 @@ allprojects {
 }
 
 repositories {
+    // Until Ingenia 0.1.0 is on Maven Central: run "./gradlew publishToMavenLocal" in its repository first
+    mavenLocal {
+        content { includeGroup("dev.traqueur.ingenia") }
+    }
     maven("https://mvn.lumine.io/repository/maven-public/")
 }
 
@@ -56,6 +60,9 @@ dependencies {
 
     // Downloaded at startup by MoreChickensLoader, which reads them in plugin.yml.
     compileOnly(libs.bundles.downloaded)
+
+    // Shaded into the jar and relocated: two plugins can use two versions
+    implementation(libs.ingenia)
 
     // Provided by the server, used to turn debug messages on.
     compileOnly(libs.log4j.core)
@@ -75,6 +82,11 @@ tasks {
     shadowJar {
         archiveClassifier.set("")
         destinationDirectory.set(targetFolder)
+        relocate("fr.traqueur.ingenia", "fr.traqueur.morechickens.libs.ingenia")
+        manifest {
+            // Skips a useless conversion by Paper
+            attributes["paperweight-mappings-namespace"] = "mojang"
+        }
     }
 
     runServer {

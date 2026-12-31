@@ -1,8 +1,10 @@
 package fr.traqueur.morechickens.recipes;
 
+import fr.traqueur.ingenia.api.MachineType;
 import fr.traqueur.morechickens.api.ChickenData;
 import fr.traqueur.morechickens.api.Stats;
 import fr.traqueur.morechickens.chickens.ChickenManagerImpl;
+import fr.traqueur.morechickens.machines.ChickenMachines;
 import fr.traqueur.recipes.api.Hook;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -10,9 +12,9 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Gives the catcher and the chickens to the recipe files, as {@code morechickens:catcher} and {@code morechickens:<type>}.
+ * Gives the catcher, the machines and the chickens to the recipe files, as {@code morechickens:<id>}.
  */
-public record MoreChickensHook(ChickenManagerImpl chickens) implements Hook {
+public record MoreChickensHook(ChickenManagerImpl chickens, ChickenMachines machines) implements Hook {
 
     private static final String CATCHER = "catcher";
 
@@ -26,8 +28,8 @@ public record MoreChickensHook(ChickenManagerImpl chickens) implements Hook {
         if (id.equalsIgnoreCase(CATCHER)) {
             return this.chickens.catcher();
         }
-        return this.chickens.type(id)
-                .map(type -> this.chickens.item(new ChickenData(type, Stats.BASE)))
+        return this.machines.get(id).map(MachineType::item)
+                .or(() -> this.chickens.type(id).map(type -> this.chickens.item(new ChickenData(type, Stats.BASE))))
                 .orElse(null);
     }
 
@@ -36,6 +38,7 @@ public record MoreChickensHook(ChickenManagerImpl chickens) implements Hook {
         if (id.equalsIgnoreCase(CATCHER)) {
             return this.chickens.isCatcher(item);
         }
-        return this.chickens.get(item).filter(data -> data.type().type().equals(id)).isPresent();
+        return this.machines.get(id).filter(machine -> machine.item().isSimilar(item)).isPresent()
+                || this.chickens.get(item).filter(data -> data.type().type().equals(id)).isPresent();
     }
 }

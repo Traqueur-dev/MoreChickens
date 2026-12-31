@@ -1,0 +1,15 @@
+# The name of the file is the name of the machine
+item:
+  block: hay_block
+  name: "<gold>Roost"
+  lore: "<gray>Its chickens lay their resource"
+
+menu:
+  title: "Roost %progress% %"
+  layout: # I: chickens, A: progress, O: results
+    - "#I#A#OOOO"
+  decor: { "#": gray_stained_glass_pane }
+
+processor: roost
+options:
+  speed: 1.0 # 2.0 is twice as fast

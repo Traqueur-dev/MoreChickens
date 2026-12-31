@@ -23,6 +23,7 @@ public class MoreChickensRootCommand extends CommandDefinition<CommandSender> {
         this.subcommand(new CatcherCommand(plugin));
         this.subcommand(new ChickenCommand(plugin));
         this.subcommand(new InfoCommand(plugin.chickens()));
+        this.subcommand(new MachineCommand(plugin));
         this.subcommand(new ReloadCommand(plugin));
         this.subcommand(new SpawnCommand(plugin.chickens()));
     }

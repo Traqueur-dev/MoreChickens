@@ -3,15 +3,18 @@ package fr.traqueur.morechickens;
 import fr.traqueur.commands.CommandManager;
 import fr.traqueur.commands.brigadier.Brigadier;
 import fr.traqueur.commands.bukkit.BukkitCommands;
+import fr.traqueur.ingenia.api.MachineType;
 import fr.traqueur.morechickens.api.ChickenManager;
 import fr.traqueur.morechickens.api.ChickenType;
 import fr.traqueur.morechickens.chickens.ChickenManagerImpl;
 import fr.traqueur.morechickens.commands.ChickenTypeArgument;
+import fr.traqueur.morechickens.commands.MachineTypeArgument;
 import fr.traqueur.morechickens.commands.MoreChickensRootCommand;
 import fr.traqueur.morechickens.hooks.models.Models;
 import fr.traqueur.morechickens.listeners.ChickenListener;
 import fr.traqueur.morechickens.listeners.CraftingListener;
 import fr.traqueur.morechickens.listeners.SpawnListener;
+import fr.traqueur.morechickens.machines.ChickenMachines;
 import fr.traqueur.morechickens.recipes.MoreChickensHook;
 import fr.traqueur.morechickens.settings.ChickensSettings;
 import fr.traqueur.morechickens.settings.GlobalSettings;
@@ -34,6 +37,7 @@ import java.util.List;
 public final class MoreChickens extends JavaPlugin {
 
     private ChickenManagerImpl chickens;
+    private ChickenMachines machines;
     private RecipesAPI recipesAPI;
     private RecipeLoader recipeLoader;
     private CommandManager<CommandSender> commandManager;
@@ -48,21 +52,23 @@ public final class MoreChickens extends JavaPlugin {
         this.reloadConfig();
         this.getServer().getServicesManager().register(ChickenManager.class, this.chickens, this, ServicePriority.Normal);
 
+        this.machines = new ChickenMachines(this, this.chickens);
         this.recipesAPI = new RecipesAPI(this, this.chickens.settings().debug());
-        this.recipesAPI.registerHook(new MoreChickensHook(this.chickens));
+        this.recipesAPI.registerHook(new MoreChickensHook(this.chickens, this.machines));
         this.recipeLoader = this.recipesAPI.createLoader().addFolder("recipes");
-        this.recipeLoader.load();
+        this.loadFiles();
 
         this.getServer().getPluginManager().registerEvents(new ChickenListener(this), this);
         this.getServer().getPluginManager().registerEvents(new SpawnListener(this), this);
         // After RecipesAPI, which has to choose its recipe first
-        this.getServer().getPluginManager().registerEvents(new CraftingListener(this.chickens), this);
+        this.getServer().getPluginManager().registerEvents(new CraftingListener(this.chickens, this.machines), this);
         models.enable(this, this.chickens::refreshAll);
         this.chickens.refreshAll();
 
         this.commandManager = BukkitCommands.builder(this)
                 .install(Brigadier.addon())
                 .argumentType(ChickenType.class, new ChickenTypeArgument(this.chickens))
+                .argumentType(MachineType.class, new MachineTypeArgument(this.machines))
                 .build();
         this.commandManager.register(new MoreChickensRootCommand(this));
 
@@ -75,14 +81,26 @@ public final class MoreChickens extends JavaPlugin {
         if (this.commandManager != null) {
             this.commandManager.unregisterAll();
         }
+        if (this.machines != null) {
+            this.machines.close();
+        }
     }
 
     public ChickenManagerImpl chickens() {
         return this.chickens;
     }
 
-    public void reloadRecipes() {
+    /**
+     * Reads the machines and the recipes again.
+     */
+    public void reloadFiles() {
         this.recipesAPI.unregisterAll();
+        this.loadFiles();
+    }
+
+    private void loadFiles() {
+        // Before the recipes, which give the machines
+        this.machines.load();
         this.recipeLoader.load();
     }
 

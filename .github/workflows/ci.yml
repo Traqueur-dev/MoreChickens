@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, develop ]
   pull_request:
   workflow_dispatch:
 
@@ -24,9 +24,21 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 21
+          java-version: |
+            25
+            21
 
       - uses: gradle/actions/setup-gradle@v5
+
+      # Until Ingenia 0.1.0 is on Maven Central. Its build needs a Java 25 too
+      - uses: actions/checkout@v7
+        with:
+          repository: Traqueur-dev/Ingenia
+          ref: f61361972bc3efa0d54dc25d1efa2d20e806a950
+          path: build/ingenia
+      - name: Build Ingenia
+        working-directory: build/ingenia
+        run: ./gradlew publishToMavenLocal
 
       # Compiles both modules, runs the tests and builds the jar
       - name: Build
