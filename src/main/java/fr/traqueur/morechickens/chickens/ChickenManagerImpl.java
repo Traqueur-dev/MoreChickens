@@ -4,6 +4,7 @@ import fr.traqueur.morechickens.api.ChickenData;
 import fr.traqueur.morechickens.api.ChickenManager;
 import fr.traqueur.morechickens.api.ChickenType;
 import fr.traqueur.morechickens.api.Stats;
+import fr.traqueur.morechickens.hooks.models.Models;
 import fr.traqueur.morechickens.settings.ChickenSettings;
 import fr.traqueur.morechickens.settings.ChickensSettings;
 import fr.traqueur.morechickens.settings.GlobalSettings;
@@ -41,6 +42,7 @@ public class ChickenManagerImpl implements ChickenManager {
     private static final int STACK_SIZE = 16;
 
     private final Logger logger;
+    private final Models models;
     // Types already reported as missing from chickens.yml
     private final Set<String> missingTypes = new HashSet<>();
 
@@ -49,8 +51,9 @@ public class ChickenManagerImpl implements ChickenManager {
     private Map<Material, ChickenType> teachers;
     private NaturalSpawns spawns;
 
-    public ChickenManagerImpl(Logger logger) {
+    public ChickenManagerImpl(Logger logger, Models models) {
         this.logger = logger;
+        this.models = models;
     }
 
     /**
@@ -93,6 +96,7 @@ public class ChickenManagerImpl implements ChickenManager {
         this.settings = settings;
         this.types = types;
         this.teachers = teachers;
+        this.models.clearMissing();
     }
 
     private static <T> T check(String place, Supplier<T> supplier) {
@@ -142,7 +146,9 @@ public class ChickenManagerImpl implements ChickenManager {
         PersistentDataContainer data = chicken.getPersistentDataContainer();
         this.write(data, chickenData);
 
-        boolean named = chickenData.name() == null && !chickenData.type().isNormal();
+        // A chicken that is not in the world yet gets its model when it is added
+        boolean modeled = chicken.isInWorld() && this.models.update(chicken, this.model(chickenData.type()));
+        boolean named = chickenData.name() == null && !chickenData.type().isNormal() && !modeled;
         chicken.customName(named ? Text.parse(chickenData.type().displayName()) : chickenData.name());
         chicken.setCustomNameVisible(named);
         if (named) {
@@ -151,6 +157,10 @@ public class ChickenManagerImpl implements ChickenManager {
         } else {
             data.remove(Keys.NAME);
         }
+    }
+
+    private @Nullable String model(ChickenType type) {
+        return type instanceof Species species ? species.settings().model() : null;
     }
 
     /**

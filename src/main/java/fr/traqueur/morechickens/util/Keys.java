@@ -13,6 +13,10 @@ public final class Keys {
     public static final NamespacedKey STATS = key("stats");
     /** The name the plugin gave to a chicken of the world, to tell it from a name given by a player. */
     public static final NamespacedKey NAME = key("name");
+    /** The 3D model given to a chicken of the world. */
+    public static final NamespacedKey MODEL = key("model");
+    /** Set on a chicken that is invisible because of its 3D model. */
+    public static final NamespacedKey HIDDEN = key("hidden");
     /** Set on the chicken catcher. */
     public static final NamespacedKey CATCHER = key("catcher");
 

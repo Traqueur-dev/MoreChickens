@@ -67,6 +67,7 @@ class BundledConfigurationTest {
         assertThrows(StructuraException.class, () -> chicken("spawn: { flock: { chance: 2, min: 5, max: 3 } }"));
         assertThrows(StructuraException.class, () -> chicken("parents: [flint]"));
         assertThrows(StructuraException.class, () -> chicken("item-model: 'my pack:iron'"));
+        assertThrows(StructuraException.class, () -> Structura.parse("{ type: normal, display-name: Chicken, lays: { material: EGG }, model: chicken }", ChickenSettings.class));
         assertThrows(StructuraException.class, () -> Structura.parse("{ type: my iron, display-name: Iron, lays: { material: EGG } }", ChickenSettings.class));
     }
 
