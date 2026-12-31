@@ -1,5 +1,6 @@
 package fr.traqueur.morechickens.settings;
 
+import fr.traqueur.morechickens.hooks.items.Items;
 import fr.traqueur.morechickens.util.Text;
 import fr.traqueur.structura.annotations.Options;
 import fr.traqueur.structura.api.Loadable;
@@ -13,7 +14,7 @@ import java.util.List;
 /**
  * An item, as written in the files.
  *
- * @param material  the name of a material
+ * @param material  the name of an item, see {@link Items}
  * @param name      the name in MiniMessage, or null
  * @param lore      the lines of lore in MiniMessage, or null
  * @param itemModel the id of the model of a resource pack, or null
@@ -30,11 +31,12 @@ public record ItemSettings(String material,
     /**
      * Builds the item.
      *
-     * @param values the values of the name and the lore, see {@link Text#parse}
-     * @throws IllegalArgumentException if there is no such material
+     * @param missing what to use when no plugin gives this item
+     * @param values  the values of the name and the lore, see {@link Text#parse}
+     * @throws IllegalArgumentException if there is no such item in Minecraft
      */
-    public ItemStack build(Object... values) {
-        ItemStack item = ItemStack.of(material(this.material));
+    public ItemStack build(Items items, Material missing, Object... values) {
+        ItemStack item = items.create(this.material, missing);
         item.editMeta(meta -> {
             if (this.name != null) {
                 meta.itemName(Text.parse(this.name, values));
@@ -47,17 +49,6 @@ public record ItemSettings(String material,
             }
         });
         return item;
-    }
-
-    /**
-     * @throws IllegalArgumentException if there is no such item
-     */
-    public static Material material(String name) {
-        Material material = Material.matchMaterial(name);
-        if (material == null || !material.isItem() || material.isAir()) {
-            throw new IllegalArgumentException("unknown item '" + name + "'");
-        }
-        return material;
     }
 
     static void checkModel(@Nullable String itemModel) {

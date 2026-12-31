@@ -5,7 +5,11 @@ api-version: '${minecraft}'
 authors: [Traqueur_]
 softdepend:
   - BetterModel
+  - CraftEngine
+  - ItemsAdder
   - ModelEngine
+  - Nexo
+  - Oraxen
 paper-skip-libraries: true
 paper-plugin-loader: fr.traqueur.morechickens.MoreChickensLoader
 # Written by the build, from gradle/libs.versions.toml

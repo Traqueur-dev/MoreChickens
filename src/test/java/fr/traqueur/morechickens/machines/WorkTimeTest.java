@@ -28,6 +28,6 @@ class WorkTimeTest {
 
     private static ChickenData chicken(int tier, double time, int growth) {
         ChickenSettings settings = Structura.parse("{ type: iron, display-name: Iron, lays: { material: IRON_INGOT }, time: " + time + " }", ChickenSettings.class);
-        return new ChickenData(new Species(settings, tier), new Stats(growth, 1, 1));
+        return new ChickenData(new Species(settings, tier, null), new Stats(growth, 1, 1));
     }
 }

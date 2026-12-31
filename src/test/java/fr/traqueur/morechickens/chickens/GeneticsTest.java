@@ -102,6 +102,6 @@ class GeneticsTest {
     }
 
     private static Species species(String type, int tier, String more) {
-        return new Species(Structura.parse("type: " + type + "\ndisplay-name: Chicken\nlays: { material: EGG }\n" + more, ChickenSettings.class), tier);
+        return new Species(Structura.parse("type: " + type + "\ndisplay-name: Chicken\nlays: { material: EGG }\n" + more, ChickenSettings.class), tier, null);
     }
 }

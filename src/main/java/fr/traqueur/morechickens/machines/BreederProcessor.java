@@ -5,11 +5,10 @@ import fr.traqueur.ingenia.api.Machine;
 import fr.traqueur.ingenia.api.Processor;
 import fr.traqueur.morechickens.api.ChickenData;
 import fr.traqueur.morechickens.chickens.ChickenManagerImpl;
+import fr.traqueur.morechickens.hooks.items.Items;
 import fr.traqueur.morechickens.settings.BreederOptions;
 import fr.traqueur.morechickens.settings.GlobalSettings;
-import fr.traqueur.morechickens.settings.ItemSettings;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.inventory.ItemStack;
@@ -22,7 +21,7 @@ import java.util.stream.Collectors;
 /**
  * The work of a breeder: its two parents stay there, and each birth takes seeds.
  */
-record BreederProcessor(ChickenManagerImpl chickens, BreederOptions options, Set<Material> seeds) implements Processor {
+record BreederProcessor(ChickenManagerImpl chickens, BreederOptions options, Items items, Set<String> seeds) implements Processor {
 
     private static final String FIRST = "parent-1";
     private static final String SECOND = "parent-2";
@@ -35,13 +34,13 @@ record BreederProcessor(ChickenManagerImpl chickens, BreederOptions options, Set
         }
     }
 
-    BreederProcessor(ChickenManagerImpl chickens, BreederOptions options) {
-        this(chickens, options, options.seeds().stream().map(ItemSettings::material).collect(Collectors.toUnmodifiableSet()));
+    BreederProcessor(ChickenManagerImpl chickens, BreederOptions options, Items items) {
+        this(chickens, options, items, options.seeds().stream().map(Items::name).collect(Collectors.toUnmodifiableSet()));
     }
 
     @Override
     public boolean accepts(ItemStack item) {
-        return this.seeds.contains(item.getType()) && !this.chickens.isChicken(item);
+        return !this.chickens.isChicken(item) && this.seeds.contains(this.items.name(item));
     }
 
     @Override

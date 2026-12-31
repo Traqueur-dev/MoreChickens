@@ -1,0 +1,20 @@
+# The name of the file is the name of the machine
+item:
+  block: nexo:breeder
+  name: "<gold>Breeder"
+  lore: "<gray>Two chickens and seeds give a new chicken"
+
+menu:
+  title: "Breeder %progress% %"
+  layout: # I: seeds, P and Q: parents, A: progress, O: results
+    - "I#PQ#AOOO"
+  slots:
+    P: { name: parent-1 }
+    Q: { name: parent-2 }
+  decor: { "#": gray_stained_glass_pane }
+
+processor: breeder
+options:
+  speed: 1.0 # 2.0 is twice as fast
+  seeds: [wheat_seeds, melon_seeds, pumpkin_seeds, beetroot_seeds]
+  seeds-per-birth: 2

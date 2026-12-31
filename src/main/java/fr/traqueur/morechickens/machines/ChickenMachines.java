@@ -1,15 +1,19 @@
 package fr.traqueur.morechickens.machines;
 
+import fr.traqueur.ingenia.api.Hook;
 import fr.traqueur.ingenia.api.Ingenia;
 import fr.traqueur.ingenia.api.MachineLoader;
 import fr.traqueur.ingenia.api.MachineType;
+import fr.traqueur.morechickens.api.hooks.ItemProviderHook;
 import fr.traqueur.morechickens.chickens.ChickenManagerImpl;
+import fr.traqueur.morechickens.hooks.items.Items;
 import fr.traqueur.morechickens.settings.BreederOptions;
 import fr.traqueur.morechickens.settings.CollectorOptions;
 import fr.traqueur.morechickens.settings.RoostOptions;
 import fr.traqueur.structura.api.Loadable;
 import fr.traqueur.structura.api.Structura;
 import fr.traqueur.structura.exceptions.StructuraException;
+import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -28,25 +32,38 @@ import java.util.TreeSet;
 public final class ChickenMachines {
 
     private final Plugin plugin;
+    private final Items items;
     private final Ingenia ingenia;
     private final MachineLoader loader;
-    // The machines that the collectors empty
+    // The machines that the collectors empty, and the seeds of the breeders
     private final Set<String> collected = new TreeSet<>();
+    private final Set<String> seeds = new TreeSet<>();
     private List<MachineType> types = List.of();
 
-    public ChickenMachines(Plugin plugin, ChickenManagerImpl chickens) {
+    public ChickenMachines(Plugin plugin, ChickenManagerImpl chickens, Items items) {
         this.plugin = plugin;
+        this.items = items;
         this.ingenia = Ingenia.create(plugin);
         this.ingenia.registerProcessor("roost", options ->
                 new RoostProcessor(chickens, readOptions(options, RoostOptions.class)));
-        this.ingenia.registerProcessor("breeder", options ->
-                new BreederProcessor(chickens, readOptions(options, BreederOptions.class)));
+        this.ingenia.registerProcessor("breeder", options -> {
+            BreederOptions breeder = readOptions(options, BreederOptions.class);
+            this.seeds.addAll(breeder.seeds());
+            return new BreederProcessor(chickens, breeder, items);
+        });
         this.ingenia.registerProcessor("collector", options -> {
             CollectorOptions collector = readOptions(options, CollectorOptions.class);
             this.collected.addAll(collector.from());
             return new CollectorProcessor(this.ingenia, collector);
         });
         this.loader = this.ingenia.createLoader().addFolder("machines");
+    }
+
+    /**
+     * Lets the machines use the items and the blocks of another plugin.
+     */
+    public void registerHook(ItemProviderHook provider) {
+        this.ingenia.registerHook(new ProviderHook(provider));
     }
 
     /**
@@ -68,10 +85,12 @@ public final class ChickenMachines {
      */
     public void load() {
         this.collected.clear();
+        this.seeds.clear();
         this.types = this.loader.load().loaded();
         this.ids().forEach(this.collected::remove);
         this.collected.forEach(id ->
                 this.plugin.getSLF4JLogger().warn("The collectors empty '{}', which is not a machine of the folder machines", id));
+        this.items.check(this.seeds);
     }
 
     public Optional<MachineType> get(String id) {
@@ -89,5 +108,33 @@ public final class ChickenMachines {
     /** Closes the menus and saves the machines. */
     public void close() {
         this.ingenia.close();
+    }
+
+    private record ProviderHook(ItemProviderHook provider) implements Hook {
+
+        @Override
+        public String name() {
+            return this.provider.name();
+        }
+
+        @Override
+        public @Nullable ItemStack item(String id) {
+            return this.provider.item(id);
+        }
+
+        @Override
+        public boolean matches(String id, ItemStack item) {
+            return id.equals(this.provider.id(item));
+        }
+
+        @Override
+        public boolean matches(String id, Block block) {
+            return id.equals(this.provider.id(block));
+        }
+
+        @Override
+        public void remove(Block block) {
+            this.provider.remove(block);
+        }
     }
 }

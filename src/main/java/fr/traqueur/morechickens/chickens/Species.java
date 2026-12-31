@@ -1,6 +1,7 @@
 package fr.traqueur.morechickens.chickens;
 
 import fr.traqueur.morechickens.api.ChickenType;
+import fr.traqueur.morechickens.hooks.items.Items;
 import fr.traqueur.morechickens.settings.ChickenSettings;
 import fr.traqueur.morechickens.settings.ItemSettings;
 import org.bukkit.Material;
@@ -11,7 +12,7 @@ import java.util.List;
 /**
  * A type of chicken with its tier.
  */
-public record Species(ChickenSettings settings, int tier) implements ChickenType {
+public record Species(ChickenSettings settings, int tier, Items items) implements ChickenType {
 
     /** The settings of a chicken that only lays eggs. */
     static ChickenSettings eggs(String type, String displayName) {
@@ -36,6 +37,6 @@ public record Species(ChickenSettings settings, int tier) implements ChickenType
 
     @Override
     public ItemStack resource() {
-        return this.settings.lays().build();
+        return this.settings.lays().build(this.items, Material.EGG);
     }
 }
