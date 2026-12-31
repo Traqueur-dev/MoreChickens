@@ -1,0 +1,39 @@
+name: MoreChickens
+version: '${version}'
+main: fr.traqueur.morechickens.MoreChickens
+api-version: '${minecraft}'
+authors: [Traqueur_]
+paper-skip-libraries: true
+paper-plugin-loader: fr.traqueur.morechickens.MoreChickensLoader
+# Written by the build, from gradle/libs.versions.toml
+libraries: [${libraries}]
+permissions:
+  morechickens.command.help:
+    description: See /morechickens and its help
+    default: op
+  # Without the help permission, the server hides the whole command
+  morechickens.command.catcher:
+    description: Give chicken catchers
+    default: op
+    children:
+      morechickens.command.help: true
+  morechickens.command.chicken:
+    description: Give chickens
+    default: op
+    children:
+      morechickens.command.help: true
+  morechickens.command.info:
+    description: See the type and the stats of a chicken
+    default: op
+    children:
+      morechickens.command.help: true
+  morechickens.command.reload:
+    description: Reload the configuration
+    default: op
+    children:
+      morechickens.command.help: true
+  morechickens.command.spawn:
+    description: Spawn a chicken
+    default: op
+    children:
+      morechickens.command.help: true

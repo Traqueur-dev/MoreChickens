@@ -1,0 +1,103 @@
+chickens:
+  # Tier 1: found in nature, or a normal chicken that was given an item
+  - type: normal
+    display-name: Chicken
+    lays: { material: EGG }
+
+  - type: white
+    display-name: "<white>White Chicken"
+    lays: { material: BONE_MEAL }
+    spawn:
+      chance: 5 # % of the chickens of Minecraft, in every biome
+
+  - type: flint
+    display-name: "<gray>Flint Chicken"
+    lays: { material: FLINT }
+    spawn:
+      chance: 5
+
+  - type: log
+    display-name: "<gold>Log Chicken"
+    lays: { material: OAK_LOG }
+    spawn:
+      biomes: ["#minecraft:is_forest"]
+      chance: 15
+
+  - type: sand
+    display-name: "<yellow>Sand Chicken"
+    lays: { material: SAND }
+    spawn:
+      biomes: ["#minecraft:is_jungle", "#minecraft:is_savanna"]
+      chance: 15
+
+  - type: quartz
+    display-name: "<white>Quartz Chicken"
+    lays: { material: QUARTZ }
+    taught-by: QUARTZ
+    spawn:
+      biomes: [nether_wastes]
+      flock: { chance: 2, min: 3, max: 5 } # % of the new chunks
+
+  - type: yellow
+    display-name: "<yellow>Yellow Chicken"
+    lays: { material: YELLOW_DYE }
+    taught-by: YELLOW_DYE
+
+  - type: red
+    display-name: "<red>Red Chicken"
+    lays: { material: RED_DYE }
+    taught-by: RED_DYE
+
+  - type: green
+    display-name: "<dark_green>Green Chicken"
+    lays: { material: GREEN_DYE }
+    taught-by: GREEN_DYE
+
+  # Tier 2
+  - type: coal
+    display-name: "<dark_gray>Coal Chicken"
+    lays: { material: COAL }
+    parents: [flint, log]
+
+  - type: iron
+    display-name: "<white>Iron Chicken"
+    lays: { material: IRON_INGOT }
+    parents: [flint, white]
+
+  - type: gunpowder
+    display-name: "<gray>Gunpowder Chicken"
+    lays: { material: GUNPOWDER }
+    parents: [sand, flint]
+
+  - type: redstone
+    display-name: "<red>Redstone Chicken"
+    lays: { material: REDSTONE }
+    parents: [red, sand]
+
+  - type: glowstone
+    display-name: "<yellow>Glowstone Chicken"
+    lays: { material: GLOWSTONE_DUST }
+    parents: [quartz, yellow]
+
+  # Tier 3
+  - type: gold
+    display-name: "<gold>Gold Chicken"
+    lays: { material: GOLD_NUGGET }
+    parents: [iron, yellow]
+
+  - type: glass
+    display-name: "<aqua>Glass Chicken"
+    lays: { material: GLASS }
+    parents: [quartz, redstone]
+
+  # Tier 4
+  - type: diamond
+    display-name: "<aqua>Diamond Chicken"
+    lays: { material: DIAMOND }
+    parents: [glass, gold]
+
+  # Tier 5
+  - type: emerald
+    display-name: "<green>Emerald Chicken"
+    lays: { material: EMERALD }
+    parents: [diamond, green]

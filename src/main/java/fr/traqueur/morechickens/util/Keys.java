@@ -1,0 +1,25 @@
+package fr.traqueur.morechickens.util;
+
+import org.bukkit.NamespacedKey;
+
+/**
+ * The keys of the persistent data.
+ */
+public final class Keys {
+
+    /** The type of a chicken, in the world or as an item. */
+    public static final NamespacedKey TYPE = key("type");
+    /** The growth, the gain and the strength of a chicken, in the world or as an item. */
+    public static final NamespacedKey STATS = key("stats");
+    /** The name the plugin gave to a chicken of the world, to tell it from a name given by a player. */
+    public static final NamespacedKey NAME = key("name");
+    /** Set on the chicken catcher. */
+    public static final NamespacedKey CATCHER = key("catcher");
+
+    private Keys() {
+    }
+
+    private static NamespacedKey key(String name) {
+        return new NamespacedKey("morechickens", name);
+    }
+}

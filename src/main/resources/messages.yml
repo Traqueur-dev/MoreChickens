@@ -1,0 +1,21 @@
+command-help-title: "<green>%plugin% %version% <gray>by <gold>%authors%<gray> - Commands List"
+command-syntax: "<white>%usage% <gray>► <gold>%description%"
+
+reload-command-desc: "<gray>Reloads the plugin configuration."
+reload-success: "<green>Configuration reloaded successfully!"
+
+chicken-command-desc: "<gray>Gives chickens to a player."
+chicken-command-success: "<green>Successfully given %amount% %chicken% to %player%!"
+
+spawn-command-desc: "<gray>Spawns a chicken at your location."
+spawn-command-success: "<green>Successfully spawned a %chicken% at your location!"
+
+catcher-command-desc: "<gray>Gives a chicken catcher to a player."
+catcher-command-success: "<green>Successfully given a chicken catcher to %player%!"
+
+info-command-desc: "<gray>Shows the chicken you look at, or the one in your hand."
+info-command-result: "<gold>%chicken% <gray>(%type%, tier %tier%)<newline><gray>Growth <white>%growth%<gray>, gain <white>%gain%<gray>, strength <white>%strength%<newline><gray>Parents: <white>%parents%"
+info-command-no-parents: "none"
+info-command-no-chicken: "<red>Look at a chicken, or take one in your hand."
+
+catcher-baby: "<red>This chicken is too young to be caught."
