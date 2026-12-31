@@ -8,6 +8,7 @@ import fr.traqueur.morechickens.api.ChickenType;
 import fr.traqueur.morechickens.chickens.ChickenManagerImpl;
 import fr.traqueur.morechickens.commands.ChickenTypeArgument;
 import fr.traqueur.morechickens.commands.MoreChickensRootCommand;
+import fr.traqueur.morechickens.hooks.models.Models;
 import fr.traqueur.morechickens.listeners.ChickenListener;
 import fr.traqueur.morechickens.listeners.CraftingListener;
 import fr.traqueur.morechickens.listeners.SpawnListener;
@@ -41,7 +42,8 @@ public final class MoreChickens extends JavaPlugin {
     public void onEnable() {
         long startTime = System.currentTimeMillis();
 
-        this.chickens = new ChickenManagerImpl(this.getSLF4JLogger());
+        Models models = new Models(this.getSLF4JLogger());
+        this.chickens = new ChickenManagerImpl(this.getSLF4JLogger(), models);
         this.saveDefaultConfig();
         this.reloadConfig();
         this.getServer().getServicesManager().register(ChickenManager.class, this.chickens, this, ServicePriority.Normal);
@@ -55,6 +57,7 @@ public final class MoreChickens extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new SpawnListener(this), this);
         // After RecipesAPI, which has to choose its recipe first
         this.getServer().getPluginManager().registerEvents(new CraftingListener(this.chickens), this);
+        models.enable(this, this.chickens::refreshAll);
         this.chickens.refreshAll();
 
         this.commandManager = BukkitCommands.builder(this)

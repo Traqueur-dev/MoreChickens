@@ -47,6 +47,10 @@ allprojects {
     }
 }
 
+repositories {
+    maven("https://mvn.lumine.io/repository/maven-public/")
+}
+
 dependencies {
     implementation(project(":api"))
 
@@ -55,6 +59,12 @@ dependencies {
 
     // Provided by the server, used to turn debug messages on.
     compileOnly(libs.log4j.core)
+
+    // Optional plugin integrations, present only if the plugin is installed.
+    compileOnly(libs.modelengine)
+    compileOnly(libs.bundles.bettermodel) {
+        isTransitive = false
+    }
 }
 
 tasks {

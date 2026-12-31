@@ -16,7 +16,7 @@ public record Species(ChickenSettings settings, int tier) implements ChickenType
     /** The settings of a chicken that only lays eggs. */
     static ChickenSettings eggs(String type, String displayName) {
         return new ChickenSettings(type, displayName, new ItemSettings(Material.EGG.name(), null, null, null),
-                null, null, List.of(), null);
+                null, null, List.of(), null, null);
     }
 
     @Override
