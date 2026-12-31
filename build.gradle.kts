@@ -1,0 +1,95 @@
+plugins {
+    id("java-library")
+    alias(libs.plugins.shadow)
+    alias(libs.plugins.run.paper)
+}
+
+val targetFolder: File = rootProject.file("target")
+
+allprojects {
+    group = "dev.traqueur.morechickens"
+    version = rootProject.property("version") as String
+
+    apply(plugin = "java-library")
+
+    repositories {
+        mavenCentral()
+        maven("https://repo.papermc.io/repository/maven-public/")
+    }
+
+    dependencies {
+        compileOnly(rootProject.libs.paper.api)
+
+        // Tests run without a server: they need the Bukkit types and Structura to read the bundled files.
+        testImplementation(rootProject.libs.paper.api)
+        testImplementation(rootProject.libs.structura)
+        testImplementation(platform(rootProject.libs.junit.bom))
+        testImplementation(rootProject.libs.junit.jupiter)
+        // Gradle 9 no longer provides the JUnit Platform launcher, it has to be declared.
+        testRuntimeOnly(rootProject.libs.junit.launcher)
+    }
+
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(21)
+    }
+
+    tasks.withType<JavaCompile>().configureEach {
+        options.encoding = "UTF-8"
+        options.release.set(21)
+    }
+
+    tasks.withType<Test>().configureEach {
+        useJUnitPlatform()
+        testLogging {
+            events("failed", "skipped")
+            exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        }
+    }
+}
+
+dependencies {
+    implementation(project(":api"))
+
+    // Downloaded at startup by MoreChickensLoader, which reads them in plugin.yml.
+    compileOnly(libs.bundles.downloaded)
+
+    // Provided by the server, used to turn debug messages on.
+    compileOnly(libs.log4j.core)
+}
+
+tasks {
+    build {
+        dependsOn(shadowJar)
+    }
+
+    shadowJar {
+        archiveClassifier.set("")
+        destinationDirectory.set(targetFolder)
+    }
+
+    runServer {
+        minecraftVersion(libs.versions.minecraft.get())
+    }
+
+    processResources {
+        filteringCharset = "UTF-8"
+        val pluginProperties = mapOf(
+            "version" to project.version,
+            "minecraft" to libs.versions.minecraft.get(),
+            "libraries" to libs.bundles.downloaded.get().joinToString { "\"$it\"" }
+        )
+        // Without this, a new library alone would not write plugin.yml again
+        inputs.properties(pluginProperties)
+        filesMatching("plugin.yml") {
+            expand(pluginProperties)
+        }
+    }
+
+    register<Delete>("cleanTarget") {
+        delete(targetFolder)
+    }
+
+    named("clean") {
+        dependsOn("cleanTarget")
+    }
+}
