@@ -4,6 +4,7 @@ import fr.traqueur.morechickens.api.ChickenData;
 import fr.traqueur.morechickens.api.ChickenManager;
 import fr.traqueur.morechickens.api.ChickenType;
 import fr.traqueur.morechickens.api.Stats;
+import fr.traqueur.morechickens.api.events.ChickenBreedEvent;
 import fr.traqueur.morechickens.hooks.models.Models;
 import fr.traqueur.morechickens.settings.ChickenSettings;
 import fr.traqueur.morechickens.settings.ChickensSettings;
@@ -35,6 +36,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 
 public class ChickenManagerImpl implements ChickenManager {
@@ -91,6 +93,14 @@ public class ChickenManagerImpl implements ChickenManager {
             }
             types.put(id, type);
         });
+
+        for (Species type : types.values()) {
+            if (type.settings().chance() != null) {
+                ChickenType first = types.get(type.parents().getFirst());
+                ChickenType second = types.get(type.parents().getLast());
+                check("chickens.yml", () -> Genetics.chances(first, second, types.values()));
+            }
+        }
 
         this.spawns = NaturalSpawns.of(types.values(), this.logger);
         this.settings = settings;
@@ -231,6 +241,19 @@ public class ChickenManagerImpl implements ChickenManager {
             }
         });
         return item;
+    }
+
+    /**
+     * Draws the child of two chickens.
+     *
+     * @return the child, or empty if another plugin refused it
+     */
+    public Optional<ChickenData> breed(ChickenData first, ChickenData second, Location location) {
+        ChickenType type = Genetics.draw(Genetics.chances(first.type(), second.type(), this.types.values()),
+                ThreadLocalRandom.current().nextDouble(100));
+        Stats stats = Genetics.stats(first, second, type, this.settings.statsPerBirth()::draw);
+        ChickenBreedEvent event = new ChickenBreedEvent(first, second, new ChickenData(type, stats), location);
+        return event.callEvent() ? Optional.of(event.getChild()) : Optional.empty();
     }
 
     @Override
