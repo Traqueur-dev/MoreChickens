@@ -10,8 +10,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class NaturalSpawnsTest {
 
-    private static final ChickenType LOG = new Species(Species.eggs("log", "Log"), 1);
-    private static final ChickenType FLINT = new Species(Species.eggs("flint", "Flint"), 1);
+    private static final ChickenType LOG = new Species(Species.eggs("log", "Log"), 1, null);
+    private static final ChickenType FLINT = new Species(Species.eggs("flint", "Flint"), 1, null);
 
     @Test
     void eachTypeGetsItsShareAndTheRestIsNormal() {

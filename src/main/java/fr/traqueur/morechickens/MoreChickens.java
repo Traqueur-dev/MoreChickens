@@ -10,11 +10,13 @@ import fr.traqueur.morechickens.chickens.ChickenManagerImpl;
 import fr.traqueur.morechickens.commands.ChickenTypeArgument;
 import fr.traqueur.morechickens.commands.MachineTypeArgument;
 import fr.traqueur.morechickens.commands.MoreChickensRootCommand;
+import fr.traqueur.morechickens.hooks.items.Items;
 import fr.traqueur.morechickens.hooks.models.Models;
 import fr.traqueur.morechickens.listeners.ChickenListener;
 import fr.traqueur.morechickens.listeners.CraftingListener;
 import fr.traqueur.morechickens.listeners.SpawnListener;
 import fr.traqueur.morechickens.machines.ChickenMachines;
+import fr.traqueur.morechickens.recipes.ItemProviderRecipeHook;
 import fr.traqueur.morechickens.recipes.MoreChickensHook;
 import fr.traqueur.morechickens.settings.ChickensSettings;
 import fr.traqueur.morechickens.settings.GlobalSettings;
@@ -26,6 +28,7 @@ import fr.traqueur.structura.api.Structura;
 import fr.traqueur.structura.exceptions.StructuraException;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.core.config.Configurator;
+import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -36,10 +39,13 @@ import java.util.List;
 
 public final class MoreChickens extends JavaPlugin {
 
+    private static final long ITEMS_TIMEOUT = 600;
+
     private ChickenManagerImpl chickens;
     private ChickenMachines machines;
     private RecipesAPI recipesAPI;
     private RecipeLoader recipeLoader;
+    private boolean filesLoaded;
     private CommandManager<CommandSender> commandManager;
 
     @Override
@@ -47,16 +53,30 @@ public final class MoreChickens extends JavaPlugin {
         long startTime = System.currentTimeMillis();
 
         Models models = new Models(this.getSLF4JLogger());
-        this.chickens = new ChickenManagerImpl(this.getSLF4JLogger(), models);
+        Items items = new Items(this.getSLF4JLogger());
+        this.chickens = new ChickenManagerImpl(this.getSLF4JLogger(), models, items);
         this.saveDefaultConfig();
         this.reloadConfig();
         this.getServer().getServicesManager().register(ChickenManager.class, this.chickens, this, ServicePriority.Normal);
 
-        this.machines = new ChickenMachines(this, this.chickens);
+        this.machines = new ChickenMachines(this, this.chickens, items);
         this.recipesAPI = new RecipesAPI(this, this.chickens.settings().debug());
         this.recipesAPI.registerHook(new MoreChickensHook(this.chickens, this.machines));
         this.recipeLoader = this.recipesAPI.createLoader().addFolder("recipes");
-        this.loadFiles();
+        items.enable(this, hook -> {
+            this.recipesAPI.registerHook(new ItemProviderRecipeHook(hook));
+            this.machines.registerHook(hook);
+        }, this::reloadFiles);
+        if (items.areLoaded()) {
+            this.loadFiles();
+        } else {
+            // The hooks do it once the items are there. If they never come, the console has to say what is missing
+            Bukkit.getScheduler().runTaskLater(this, () -> {
+                if (!this.filesLoaded) {
+                    this.loadFiles();
+                }
+            }, ITEMS_TIMEOUT);
+        }
 
         this.getServer().getPluginManager().registerEvents(new ChickenListener(this), this);
         this.getServer().getPluginManager().registerEvents(new SpawnListener(this), this);
@@ -102,6 +122,8 @@ public final class MoreChickens extends JavaPlugin {
         // Before the recipes, which give the machines
         this.machines.load();
         this.recipeLoader.load();
+        this.chickens.checkItems();
+        this.filesLoaded = true;
     }
 
     @Override

@@ -53,6 +53,10 @@ repositories {
         content { includeGroup("dev.traqueur.ingenia") }
     }
     maven("https://mvn.lumine.io/repository/maven-public/")
+    maven("https://repo.oraxen.com/releases")
+    maven("https://repo.nexomc.com/releases")
+    maven("https://repo.momirealms.net/releases/")
+    maven("https://jitpack.io")
 }
 
 dependencies {
@@ -69,6 +73,15 @@ dependencies {
 
     // Optional plugin integrations, present only if the plugin is installed.
     compileOnly(libs.modelengine)
+    compileOnly(libs.itemsadder)
+    compileOnly(libs.oraxen)
+    // Its own dependencies clash with the ones of Paper
+    compileOnly(libs.nexo) {
+        isTransitive = false
+    }
+    compileOnly(libs.bundles.craftengine) {
+        isTransitive = false
+    }
     compileOnly(libs.bundles.bettermodel) {
         isTransitive = false
     }

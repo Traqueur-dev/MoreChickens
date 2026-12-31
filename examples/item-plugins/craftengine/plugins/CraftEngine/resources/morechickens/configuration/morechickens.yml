@@ -1,0 +1,114 @@
+items:
+  morechickens:roost:
+    data:
+      item_name: "<!i><gold>Roost"
+    model: morechickens:block/roost
+    behavior:
+      type: block_item
+      block:
+        loot:
+          pools:
+            - rolls: 1
+              conditions:
+                - type: survives_explosion
+              entries:
+                - type: item
+                  item: morechickens:roost
+        settings:
+          hardness: 2
+          resistance: 3
+          is_suffocating: true
+          is_redstone_conductor: true
+          push_reaction: push
+          tags: ["minecraft:mineable/axe"]
+          sounds:
+            break: minecraft:block.wood.break
+            fall: minecraft:block.wood.fall
+            hit: minecraft:block.wood.hit
+            place: minecraft:block.wood.place
+            step: minecraft:block.wood.step
+        state:
+          auto_state: solid
+          model:
+            path: morechickens:block/roost
+            generation:
+              parent: minecraft:block/cube_column
+              textures:
+                side: morechickens:block/roost_side
+                end: morechickens:block/roost_top
+
+  morechickens:breeder:
+    data:
+      item_name: "<!i><gold>Breeder"
+    model: morechickens:block/breeder
+    behavior:
+      type: block_item
+      block:
+        loot:
+          pools:
+            - rolls: 1
+              conditions:
+                - type: survives_explosion
+              entries:
+                - type: item
+                  item: morechickens:breeder
+        settings:
+          hardness: 2
+          resistance: 3
+          is_suffocating: true
+          is_redstone_conductor: true
+          push_reaction: push
+          tags: ["minecraft:mineable/axe"]
+          sounds:
+            break: minecraft:block.wood.break
+            fall: minecraft:block.wood.fall
+            hit: minecraft:block.wood.hit
+            place: minecraft:block.wood.place
+            step: minecraft:block.wood.step
+        state:
+          auto_state: solid
+          model:
+            path: morechickens:block/breeder
+            generation:
+              parent: minecraft:block/cube_column
+              textures:
+                side: morechickens:block/breeder_side
+                end: morechickens:block/breeder_top
+
+  morechickens:collector:
+    data:
+      item_name: "<!i><gold>Collector"
+    model: morechickens:block/collector
+    behavior:
+      type: block_item
+      block:
+        loot:
+          pools:
+            - rolls: 1
+              conditions:
+                - type: survives_explosion
+              entries:
+                - type: item
+                  item: morechickens:collector
+        settings:
+          hardness: 2
+          resistance: 3
+          is_suffocating: true
+          is_redstone_conductor: true
+          push_reaction: push
+          tags: ["minecraft:mineable/axe"]
+          sounds:
+            break: minecraft:block.wood.break
+            fall: minecraft:block.wood.fall
+            hit: minecraft:block.wood.hit
+            place: minecraft:block.wood.place
+            step: minecraft:block.wood.step
+        state:
+          auto_state: solid
+          model:
+            path: morechickens:block/collector
+            generation:
+              parent: minecraft:block/cube_column
+              textures:
+                side: morechickens:block/collector_side
+                end: morechickens:block/collector_top

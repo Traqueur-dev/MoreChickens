@@ -5,6 +5,8 @@ import fr.traqueur.morechickens.api.ChickenManager;
 import fr.traqueur.morechickens.api.ChickenType;
 import fr.traqueur.morechickens.api.Stats;
 import fr.traqueur.morechickens.api.events.ChickenBreedEvent;
+import fr.traqueur.morechickens.api.hooks.ItemProviderHook;
+import fr.traqueur.morechickens.hooks.items.Items;
 import fr.traqueur.morechickens.hooks.models.Models;
 import fr.traqueur.morechickens.settings.ChickenSettings;
 import fr.traqueur.morechickens.settings.ChickensSettings;
@@ -29,7 +31,7 @@ import org.slf4j.Logger;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -45,17 +47,19 @@ public class ChickenManagerImpl implements ChickenManager {
 
     private final Logger logger;
     private final Models models;
+    private final Items items;
     // Types already reported as missing from chickens.yml
     private final Set<String> missingTypes = new HashSet<>();
 
     private GlobalSettings settings;
     private Map<String, Species> types;
-    private Map<Material, ChickenType> teachers;
+    private Map<String, ChickenType> teachers; // by the name of their item
     private NaturalSpawns spawns;
 
-    public ChickenManagerImpl(Logger logger, Models models) {
+    public ChickenManagerImpl(Logger logger, Models models, Items items) {
         this.logger = logger;
         this.models = models;
+        this.items = items;
     }
 
     /**
@@ -64,8 +68,8 @@ public class ChickenManagerImpl implements ChickenManager {
      * @throws IllegalArgumentException if they have a mistake, with the file in the message
      */
     public void load(GlobalSettings settings, ChickensSettings chickens) {
-        check("config.yml, catcher", () -> settings.catcher().item().build());
-        check("config.yml, chicken-item", () -> settings.chickenItem().build());
+        check("config.yml, catcher", () -> settings.catcher().item().build(this.items, Material.STICK));
+        check("config.yml, chicken-item", () -> settings.chickenItem().build(this.items, Material.PAPER));
 
         Map<String, ChickenSettings> entries = new LinkedHashMap<>();
         for (ChickenSettings chicken : chickens.chickens()) {
@@ -80,13 +84,13 @@ public class ChickenManagerImpl implements ChickenManager {
         Map<String, Integer> tiers = check("chickens.yml", () -> Genetics.tiers(parents));
 
         Map<String, Species> types = new LinkedHashMap<>();
-        Map<Material, ChickenType> teachers = new EnumMap<>(Material.class);
+        Map<String, ChickenType> teachers = new HashMap<>();
         entries.forEach((id, chicken) -> {
-            Species type = new Species(chicken, tiers.get(id));
+            Species type = new Species(chicken, tiers.get(id), this.items);
             String place = "chickens.yml, chicken '" + id + "'";
             check(place + ", lays", type::resource);
             if (chicken.taughtBy() != null) {
-                ChickenType other = teachers.put(check(place + ", taught-by", chicken::teacher), type);
+                ChickenType other = teachers.put(check(place + ", taught-by", () -> Items.name(chicken.taughtBy())), type);
                 if (other != null) {
                     throw new IllegalArgumentException(place + ": '" + other.type() + "' has the same 'taught-by'");
                 }
@@ -117,6 +121,25 @@ public class ChickenManagerImpl implements ChickenManager {
         }
     }
 
+    /**
+     * Warns about the items of the files that no plugin gives. They must be loaded.
+     */
+    public void checkItems() {
+        List<String> names = new ArrayList<>(List.of(this.settings.catcher().item().material(), this.settings.chickenItem().material()));
+        for (Species type : this.types.values()) {
+            names.add(type.settings().lays().material());
+            if (type.settings().taughtBy() != null) {
+                names.add(type.settings().taughtBy());
+            }
+        }
+        this.items.check(names);
+    }
+
+    @Override
+    public void registerHook(ItemProviderHook hook) {
+        this.items.register(hook);
+    }
+
     public GlobalSettings settings() {
         return this.settings;
     }
@@ -139,7 +162,7 @@ public class ChickenManagerImpl implements ChickenManager {
      * Gets the type that a normal chicken becomes when it is given an item.
      */
     public Optional<ChickenType> taughtBy(ItemStack item) {
-        return Optional.ofNullable(this.teachers.get(item.getType()));
+        return Optional.ofNullable(this.teachers.get(this.items.name(item)));
     }
 
     @Override
@@ -219,7 +242,7 @@ public class ChickenManagerImpl implements ChickenManager {
     @Override
     public ItemStack item(ChickenData data) {
         Component type = Text.parse(data.type().displayName());
-        ItemStack item = this.settings.chickenItem().build(
+        ItemStack item = this.settings.chickenItem().build(this.items, Material.PAPER,
                 "chicken", type,
                 "tier", data.type().tier(),
                 "growth", data.stats().growth(),
@@ -264,7 +287,7 @@ public class ChickenManagerImpl implements ChickenManager {
     }
 
     public ItemStack catcher() {
-        ItemStack item = this.settings.catcher().item().build();
+        ItemStack item = this.settings.catcher().item().build(this.items, Material.STICK);
         item.editMeta(Damageable.class, meta -> {
             meta.getPersistentDataContainer().set(Keys.CATCHER, PersistentDataType.BOOLEAN, true);
             meta.setMaxStackSize(1);
@@ -299,6 +322,6 @@ public class ChickenManagerImpl implements ChickenManager {
         if (this.missingTypes.add(id)) {
             this.logger.warn("The chicken '{}' is no longer in chickens.yml: its chickens lay eggs until you put it back", id);
         }
-        return new Species(Species.eggs(id, id), 1);
+        return new Species(Species.eggs(id, id), 1, this.items);
     }
 }

@@ -1,5 +1,6 @@
 package fr.traqueur.morechickens.api;
 
+import fr.traqueur.morechickens.api.hooks.ItemProviderHook;
 import org.bukkit.Location;
 import org.bukkit.entity.Chicken;
 import org.bukkit.inventory.ItemStack;
@@ -69,4 +70,12 @@ public interface ChickenManager {
      * @return the chicken
      */
     @NotNull Chicken create(@NotNull Location location, @NotNull ChickenData data);
+
+    /**
+     * Lets all the files use the items and the blocks of your plugin. The machines and the recipes are read again one tick
+     * later, so call it once your items exist, and again each time they change.
+     *
+     * @param hook the hook. It replaces the one of the same name
+     */
+    void registerHook(@NotNull ItemProviderHook hook);
 }

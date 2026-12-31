@@ -6,7 +6,6 @@ import fr.traqueur.structura.annotations.defaults.DefaultDouble;
 import fr.traqueur.structura.annotations.defaults.DefaultEmpty;
 import fr.traqueur.structura.annotations.validation.Pattern;
 import fr.traqueur.structura.api.Loadable;
-import org.bukkit.Material;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -54,12 +53,5 @@ public record ChickenSettings(@Pattern(value = "[A-Za-z0-9_.+-]+", message = "a 
             throw new IllegalArgumentException("'time' must be above 0");
         }
         ItemSettings.checkModel(itemModel);
-    }
-
-    /**
-     * @throws IllegalArgumentException if there is no such item
-     */
-    public Material teacher() {
-        return ItemSettings.material(this.taughtBy);
     }
 }
