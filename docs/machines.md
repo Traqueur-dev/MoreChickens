@@ -70,7 +70,7 @@ With another plugin, the [example packs](../examples/item-plugins) have the thre
 ![The roost, the breeder, the collector, the catcher and the chickens](../examples/item-plugins/preview.png)
 
 1. Start the server once with MoreChickens and the other plugin, so that they create their files, then stop it.
-2. Copy the folder `plugins` of the pack over the one of your server. It replaces `config.yml`, `chickens.yml` and the three files of `machines/` in `MoreChickens`: if you changed them, only copy the lines `item-model:`, `block:`, `chicken-model:` and `curtain-model:`, and the part `menu:`.
+2. Download the zip of the pack in the [last release](https://github.com/Traqueur-dev/MoreChickens/releases/latest), and copy its folder `plugins` over the one of your server. It replaces `config.yml`, `chickens.yml` and the three files of `machines/` in `MoreChickens`: if you changed them, only copy the lines `item-model:`, `block:`, `chicken-model:` and `curtain-model:`, and the part `menu:`.
 3. Start the server. With CraftEngine, then run `/ce reload all`: it does not update its resource pack on its own. If the players do not see the textures, look at how the other plugin sends its resource pack. With Oraxen, the blocks use the variations 360 to 362 of the note block: if one of yours has the same number, change it in `Oraxen/items/morechickens.yml`.
 
 The machines already placed on the old blocks stop: take them back before.

@@ -24,7 +24,7 @@ The [example for BetterModel](../examples/bettermodel) has a model for each chic
 ![The 48 chickens](../examples/bettermodel/preview.png)
 
 1. Install one of the [example packs](machines.md#give-them-their-own-look) first: the items of the chickens come from there.
-2. Copy the folder `plugins` of the example over the one of your server. It replaces `chickens.yml`: if you changed yours, only copy the lines `model:`.
+2. Download `MoreChickens-BetterModel-pack` in the [last release](https://github.com/Traqueur-dev/MoreChickens/releases/latest), and copy its folder `plugins` over the one of your server. It replaces `chickens.yml`: if you changed yours, only copy the lines `model:`.
 3. Restart the server. BetterModel makes its resource pack, `plugins/BetterModel/build.zip`, which the players need too. CraftEngine adds it to its own: run `/ce reload all`. Otherwise, look at how to merge two packs in the plugin that sends yours.
 
 They are made from the chicken of [Roost](https://github.com/timrwood/roost), under the MIT license. Keep the file `LICENSE-roost.txt` if you share them.

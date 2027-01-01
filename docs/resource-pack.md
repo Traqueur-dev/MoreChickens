@@ -7,7 +7,7 @@ The [example resource pack](../examples/resource-pack) gives their own look to t
 ## Install
 
 1. Start the server once with MoreChickens, so that it creates its files, then stop it.
-2. Copy the folder `plugins` of the pack over the one of your server. It replaces `config.yml`, `chickens.yml` and the three files of `machines/`: if you changed them, only copy the lines `item-model:`, `block:`, `chicken-model:` and `curtain-model:`, and the part `menu:`.
+2. Download `MoreChickens-Resource-pack` in the [last release](https://github.com/Traqueur-dev/MoreChickens/releases/latest), and copy its folder `plugins` over the one of your server. It replaces `config.yml`, `chickens.yml` and the three files of `machines/`: if you changed them, only copy the lines `item-model:`, `block:`, `chicken-model:` and `curtain-model:`, and the part `menu:`.
 3. Put `assets` and `pack.mcmeta` in a zip file. `pack.mcmeta` has to be at its root, not in a folder.
 4. Give this zip to the players: put it online and write its address in `resource-pack` of `server.properties`, or let them add it to their own resource packs.
 5. Start the server.

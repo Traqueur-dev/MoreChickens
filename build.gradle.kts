@@ -81,9 +81,27 @@ dependencies {
     }
 }
 
+// The example packs, zipped for the GitHub release: name of the zip to folder in examples/
+val packs = mapOf(
+    "Nexo" to "item-plugins/nexo",
+    "Oraxen" to "item-plugins/oraxen",
+    "ItemsAdder" to "item-plugins/itemsadder",
+    "CraftEngine" to "item-plugins/craftengine",
+    "Resource" to "resource-pack",
+    "BetterModel" to "bettermodel",
+).map { (name, folder) ->
+    tasks.register<Zip>("zip${name}Pack") {
+        from("examples/$folder") {
+            exclude("preview.png", "menus.png")
+        }
+        archiveFileName.set("MoreChickens-$name-pack-${project.version}.zip")
+        destinationDirectory.set(targetFolder.resolve("packs"))
+    }
+}
+
 tasks {
     build {
-        dependsOn(shadowJar)
+        dependsOn(shadowJar, packs)
     }
 
     shadowJar {
