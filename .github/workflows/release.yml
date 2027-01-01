@@ -1,14 +1,19 @@
 name: Release
 
 # Runs when a version tag is pushed (v1.0.0, v1.0.0-rc1...).
-# Everything is checked before the publication:
+# Everything is checked before the publication, because a version on Maven Central cannot be changed:
 # - the tag matches gradle.properties, and CHANGELOG.md has a section for the version;
 # - the build and the tests pass;
 # - the libraries that the server downloads are on the Maven Central mirror.
-# Then the GitHub release is created with the plugin jar and the example packs.
+# Then the API goes to Maven Central, and the GitHub release is created with the plugin jar
+# and the example packs.
+# A pre-release tag (with a "-") only uploads the API, to check and then release or drop it on
+# central.sonatype.com.
+# Run by hand, it only publishes the API of the version in gradle.properties.
 on:
   push:
     tags: [ 'v*' ]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -35,8 +40,11 @@ jobs:
       - name: Read the version
         id: version
         run: |
-          version="${GITHUB_REF_NAME#v}"
           declared="$(grep '^version=' gradle.properties | cut -d= -f2)"
+          version="$declared"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            version="${GITHUB_REF_NAME#v}"
+          fi
           if [ "$version" != "$declared" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match version=$declared in gradle.properties"
             exit 1
@@ -86,7 +94,26 @@ jobs:
             exit 1
           fi
 
+      - name: Publish the API to Maven Central
+        env:
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_IN_MEMORY_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ORG_GRADLE_PROJECT_signingInMemoryKey" ]; then
+            echo "::error::Maven Central needs signed files: the SIGNING_IN_MEMORY_KEY secret is missing"
+            exit 1
+          fi
+          if [ "$PRERELEASE" = true ]; then
+            ./gradlew :api:publishToMavenCentral
+          else
+            ./gradlew :api:publishAndReleaseToMavenCentral
+          fi
+
       - name: Create the GitHub release
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}

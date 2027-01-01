@@ -2,6 +2,7 @@ plugins {
     id("java-library")
     alias(libs.plugins.shadow)
     alias(libs.plugins.run.paper)
+    alias(libs.plugins.maven.publish) apply false
 }
 
 val targetFolder: File = rootProject.file("target")

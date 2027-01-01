@@ -20,6 +20,7 @@ modelengine = "R4.2.0"
 nexo = "1.31.0"
 oraxen = "1.222.1"
 
+maven-publish = "0.37.0"
 run-paper = "3.2.0"
 shadow = "9.6.1"
 
@@ -53,5 +54,6 @@ craftengine = ["craftengine-bukkit", "craftengine-core"]
 libraries = ["commands-bukkit", "commands-brigadier", "recipes", "structura"]
 
 [plugins]
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "maven-publish" }
 run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-paper" }
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }

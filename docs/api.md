@@ -1,8 +1,35 @@
 # Use the API
 
-The API needs Java 21. It is not on Maven Central yet: run `./gradlew build` in a copy of the repository, and take the jar of `api/build/libs/`. MoreChickens gives the classes at runtime, so do not put them in your jar.
+The API is on Maven Central, and needs Java 21. MoreChickens gives the classes at runtime, so do not put them in your jar.
 
-In the `plugin.yml` of your plugin, add:
+## Add it to your project
+
+Gradle:
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven("https://repo.papermc.io/repository/maven-public/")
+}
+
+dependencies {
+    compileOnly("io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT")
+    compileOnly("dev.traqueur.morechickens:api:1.0.0")
+}
+```
+
+Maven, with the [Paper repository](https://docs.papermc.io/paper/dev/project-setup/):
+
+```xml
+<dependency>
+    <groupId>dev.traqueur.morechickens</groupId>
+    <artifactId>api</artifactId>
+    <version>1.0.0</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+And in the `plugin.yml` of your plugin, add:
 
 ```yaml
 depend: [MoreChickens]
