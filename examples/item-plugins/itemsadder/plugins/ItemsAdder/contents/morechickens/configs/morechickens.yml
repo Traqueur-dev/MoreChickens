@@ -1,0 +1,33 @@
+info:
+  namespace: morechickens
+
+items:
+  roost:
+    name: "&6Roost"
+    graphics:
+      model: block/roost
+    behaviours:
+      block:
+        placed_model:
+          type: REAL_NOTE
+        hardness: 2
+
+  breeder:
+    name: "&6Breeder"
+    graphics:
+      model: block/breeder
+    behaviours:
+      block:
+        placed_model:
+          type: REAL_NOTE
+        hardness: 2
+
+  collector:
+    name: "&6Collector"
+    graphics:
+      model: block/collector
+    behaviours:
+      block:
+        placed_model:
+          type: REAL_NOTE
+        hardness: 2

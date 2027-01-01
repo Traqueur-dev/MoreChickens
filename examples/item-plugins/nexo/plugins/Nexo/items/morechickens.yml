@@ -1,0 +1,35 @@
+roost:
+  itemname: "<gold>Roost"
+  material: PAPER
+  Pack:
+    model: morechickens:block/roost
+  Mechanics:
+    custom_block:
+      type: NOTEBLOCK
+      hardness: 2
+      drop:
+        best_tool: AXE
+
+breeder:
+  itemname: "<gold>Breeder"
+  material: PAPER
+  Pack:
+    model: morechickens:block/breeder
+  Mechanics:
+    custom_block:
+      type: NOTEBLOCK
+      hardness: 2
+      drop:
+        best_tool: AXE
+
+collector:
+  itemname: "<gold>Collector"
+  material: PAPER
+  Pack:
+    model: morechickens:block/collector
+  Mechanics:
+    custom_block:
+      type: NOTEBLOCK
+      hardness: 2
+      drop:
+        best_tool: AXE

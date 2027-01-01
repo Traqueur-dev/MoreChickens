@@ -1,0 +1,23 @@
+# The name of the file is the name of the machine
+item:
+  block: nexo:breeder
+  name: "<gold>Breeder"
+  lore: "<gray>Two chickens and seeds give a new chicken"
+
+menu:
+  title: "<white><font:morechickens:menu>(2)</font></white>Breeder" # (2): the image behind the slots
+  layout: # I: seeds, P and Q: parents, A: progress, O: results
+    - "P Q      "
+    - "    A OOO"
+    - " I       "
+  slots:
+    P: { name: parent-1 }
+    Q: { name: parent-2 }
+  arrow: { model: "morechickens:progress_arrow", custom-model-data: 0 } # from 0 to 100
+
+processor: breeder
+options:
+  speed: 1.0 # 2.0 is twice as fast
+  seeds: [wheat_seeds, melon_seeds, pumpkin_seeds, beetroot_seeds]
+  seeds-per-birth: 2
+  curtain-model: "morechickens:breeder_curtains" # closed while it works, from the resource pack

@@ -47,24 +47,77 @@ allprojects {
     }
 }
 
+repositories {
+    maven("https://mvn.lumine.io/repository/maven-public/")
+    maven("https://repo.oraxen.com/releases")
+    maven("https://repo.nexomc.com/releases")
+    maven("https://repo.momirealms.net/releases/")
+    maven("https://jitpack.io")
+}
+
 dependencies {
     implementation(project(":api"))
 
-    // Downloaded at startup by MoreChickensLoader, which reads them in plugin.yml.
-    compileOnly(libs.bundles.downloaded)
+    // Shaded into the jar and relocated: two plugins can use two versions
+    implementation(libs.bundles.libraries)
+    implementation(libs.ingenia)
 
     // Provided by the server, used to turn debug messages on.
     compileOnly(libs.log4j.core)
+
+    // Optional plugin integrations, present only if the plugin is installed.
+    compileOnly(libs.modelengine)
+    compileOnly(libs.itemsadder)
+    compileOnly(libs.oraxen)
+    // Its own dependencies clash with the ones of Paper
+    compileOnly(libs.nexo) {
+        isTransitive = false
+    }
+    compileOnly(libs.bundles.craftengine) {
+        isTransitive = false
+    }
+    compileOnly(libs.bundles.bettermodel) {
+        isTransitive = false
+    }
+}
+
+// The example packs, zipped for the GitHub release: name of the zip to folder in examples/
+val packs = mapOf(
+    "Nexo" to "item-plugins/nexo",
+    "Oraxen" to "item-plugins/oraxen",
+    "ItemsAdder" to "item-plugins/itemsadder",
+    "CraftEngine" to "item-plugins/craftengine",
+    "Resource" to "resource-pack",
+    "BetterModel" to "bettermodel",
+).map { (name, folder) ->
+    tasks.register<Zip>("zip${name}Pack") {
+        from("examples/$folder") {
+            exclude("preview.png", "menus.png")
+        }
+        archiveFileName.set("MoreChickens-$name-pack-${project.version}.zip")
+        destinationDirectory.set(targetFolder.resolve("packs"))
+    }
 }
 
 tasks {
     build {
-        dependsOn(shadowJar)
+        dependsOn(shadowJar, packs)
     }
 
     shadowJar {
         archiveClassifier.set("")
         destinationDirectory.set(targetFolder)
+        // The server downloads it, see plugin.yml
+        dependencies {
+            exclude(dependency("org.yaml:snakeyaml"))
+        }
+        for (library in listOf("commands", "ingenia", "recipes", "structura")) {
+            relocate("fr.traqueur.$library", "fr.traqueur.morechickens.libs.$library")
+        }
+        manifest {
+            // Skips a useless conversion by Paper
+            attributes["paperweight-mappings-namespace"] = "mojang"
+        }
     }
 
     runServer {
@@ -76,9 +129,9 @@ tasks {
         val pluginProperties = mapOf(
             "version" to project.version,
             "minecraft" to libs.versions.minecraft.get(),
-            "libraries" to libs.bundles.downloaded.get().joinToString { "\"$it\"" }
+            "snakeyaml" to libs.versions.snakeyaml.get()
         )
-        // Without this, a new library alone would not write plugin.yml again
+        // Without this, a new version alone would not write plugin.yml again
         inputs.properties(pluginProperties)
         filesMatching("plugin.yml") {
             expand(pluginProperties)

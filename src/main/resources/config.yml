@@ -1,0 +1,35 @@
+debug: false
+
+catcher:
+  item:
+    material: STICK
+    name: "<gold>Chicken Catcher"
+  # How many chickens it catches
+  durability: 64
+
+chicken-item:
+  material: PAPER
+  item-model: chicken_spawn_egg
+  name: "%chicken%"
+  lore:
+    - "<gray>Growth <white>%growth%"
+    - "<gray>Gain <white>%gain%"
+    - "<gray>Strength <white>%strength%"
+
+# The chickens of the world lay their resource, as often as eggs. With false, they lay eggs
+lay-in-world: true
+
+# The chickens with "spawn" appear in nature
+natural-spawn: true
+
+# Ticks between two layings in a roost, or two births in a breeder, for one chicken of tier 1 with a growth of 1 (20 ticks = 1 second)
+# Multiplied by the tier, divided by the growth and by the number of chickens
+lay-time: { min: 6000, max: 12000 }
+
+# Items at each laying in a roost, 1 below the first line
+gain:
+  - { from: 5, items: 2 }
+  - { from: 10, items: 3 }
+
+# Added to each stat of a child when it has the type of both its parents, up to 10
+stats-per-birth: { min: 1, max: 2 }

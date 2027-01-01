@@ -1,0 +1,18 @@
+# The name of the file is the name of the machine
+item:
+  block: craftengine:morechickens:roost
+  name: "<gold>Roost"
+  lore: "<gray>Its chickens lay their resource"
+
+menu:
+  title: "<white><font:morechickens:menu>(1)</font></white>Roost" # (1): the image behind the slots
+  layout: # I: chickens, A: progress, O: results
+    - "         "
+    - " I A OOOO"
+    - "         "
+  arrow: { model: "morechickens:progress_arrow", custom-model-data: 0 } # from 0 to 100
+
+processor: roost
+options:
+  speed: 1.0 # 2.0 is twice as fast
+  chicken-model: "morechickens:roost_chicken" # the chicken inside, from the resource pack

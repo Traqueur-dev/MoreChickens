@@ -1,0 +1,87 @@
+# For Oraxen 1.221.0 or later.
+# no_auto_update: MoreChickens changes the name, the lore and the data of these items, Oraxen must not write them again
+# custom-variation: from 0 to 773, each number for one block only. Change it here if one of your blocks has the same
+
+roost:
+  name: "<gold>Roost"
+  material: PAPER
+  no_auto_update: true
+  pack:
+    generate_model: true
+    parent_model: morechickens:block/roost
+    textures:
+      floor: morechickens:block/hay_floor
+  mechanics:
+    block:
+      type: FULL
+      custom-variation: 360
+      appearance:
+        model: roost # the one that Oraxen makes from the lines of pack
+      breaking:
+        - when:
+            - "#minecraft:axes"
+          hardness: 2
+          drops:
+            - item: roost
+          durability:
+            remove: 1
+        - else: # slower without an axe
+          hardness: 2
+          drops:
+            - item: roost
+
+breeder:
+  name: "<gold>Breeder"
+  material: PAPER
+  no_auto_update: true
+  pack:
+    generate_model: true
+    parent_model: morechickens:block/breeder
+    textures:
+      floor: morechickens:block/hay_floor
+  mechanics:
+    block:
+      type: FULL
+      custom-variation: 361
+      appearance:
+        model: breeder # the one that Oraxen makes from the lines of pack
+      breaking:
+        - when:
+            - "#minecraft:axes"
+          hardness: 2
+          drops:
+            - item: breeder
+          durability:
+            remove: 1
+        - else: # slower without an axe
+          hardness: 2
+          drops:
+            - item: breeder
+
+collector:
+  name: "<gold>Collector"
+  material: PAPER
+  no_auto_update: true
+  pack:
+    generate_model: true
+    parent_model: morechickens:block/collector
+    textures:
+      up: morechickens:block/plain_face
+  mechanics:
+    block:
+      type: FULL
+      custom-variation: 362
+      appearance:
+        model: collector # the one that Oraxen makes from the lines of pack
+      breaking:
+        - when:
+            - "#minecraft:axes"
+          hardness: 2
+          drops:
+            - item: collector
+          durability:
+            remove: 1
+        - else: # slower without an axe
+          hardness: 2
+          drops:
+            - item: collector

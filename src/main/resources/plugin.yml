@@ -1,0 +1,50 @@
+name: MoreChickens
+version: '${version}'
+main: fr.traqueur.morechickens.MoreChickens
+api-version: '${minecraft}'
+authors: [Traqueur_]
+softdepend:
+  - BetterModel
+  - CraftEngine
+  - ItemsAdder
+  - ModelEngine
+  - Nexo
+  - Oraxen
+# Only the libraries made by others: ours are in the jar, the mirror used by Paper can take days to get them
+libraries:
+  - "org.yaml:snakeyaml:${snakeyaml}"
+permissions:
+  morechickens.command.help:
+    description: See /morechickens and its help
+    default: op
+  # Without the help permission, the server hides the whole command
+  morechickens.command.catcher:
+    description: Give chicken catchers
+    default: op
+    children:
+      morechickens.command.help: true
+  morechickens.command.chicken:
+    description: Give chickens
+    default: op
+    children:
+      morechickens.command.help: true
+  morechickens.command.info:
+    description: See the type and the stats of a chicken
+    default: op
+    children:
+      morechickens.command.help: true
+  morechickens.command.machine:
+    description: Give machines
+    default: op
+    children:
+      morechickens.command.help: true
+  morechickens.command.reload:
+    description: Reload the configuration
+    default: op
+    children:
+      morechickens.command.help: true
+  morechickens.command.spawn:
+    description: Spawn a chicken
+    default: op
+    children:
+      morechickens.command.help: true

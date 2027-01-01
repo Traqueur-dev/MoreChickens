@@ -1,0 +1,18 @@
+type: shaped
+
+category: misc
+
+pattern:
+  - "WCW"
+  - "WHW"
+  - "WOW"
+
+result:
+  item: "morechickens:collector"
+  amount: 1
+
+ingredients:
+  W: "#planks"
+  C: "morechickens:chicken" # of any type
+  H: hopper
+  O: chest

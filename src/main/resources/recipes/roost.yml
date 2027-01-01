@@ -1,0 +1,16 @@
+type: shaped
+
+category: misc
+
+pattern:
+  - "WWW"
+  - "W W"
+  - "HHH"
+
+result:
+  item: "morechickens:roost"
+  amount: 1
+
+ingredients:
+  W: "#planks"
+  H: hay_block

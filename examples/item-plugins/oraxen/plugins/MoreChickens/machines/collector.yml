@@ -1,0 +1,20 @@
+# The name of the file is the name of the machine
+item:
+  block: oraxen:collector
+  name: "<gold>Collector"
+  lore: "<gray>Empties the roosts around it"
+
+menu:
+  title: "Collector"
+  layout: # O: what it took. A hopper below empties it
+    - "OOOOOOOOO"
+    - "OOOOOOOOO"
+    - "OOOOOOOOO"
+
+processor: collector
+options:
+  from: [roost] # names of machines
+  radius: 4     # 4 blocks on each side
+  height: 3     # its own level and the 2 above
+  ticks: 27     # between two passes
+  amount: 1     # from each machine, at each pass

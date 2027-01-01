@@ -1,0 +1,310 @@
+chickens:
+  # Tier 1: found in nature, or a normal chicken that was given an item
+  - type: normal
+    display-name: Chicken
+    item-model: "morechickens:chicken/normal"
+    lays: { material: EGG }
+
+  - type: white
+    display-name: "<white>White Chicken"
+    item-model: "morechickens:chicken/white"
+    lays: { material: BONE_MEAL }
+    spawn:
+      chance: 5 # % of the chickens of Minecraft, in every biome
+
+  - type: flint
+    display-name: "<gray>Flint Chicken"
+    item-model: "morechickens:chicken/flint"
+    lays: { material: FLINT }
+    spawn:
+      chance: 5
+
+  - type: log
+    display-name: "<gold>Log Chicken"
+    item-model: "morechickens:chicken/log"
+    lays: { material: OAK_LOG }
+    spawn:
+      biomes: ["#minecraft:is_forest"]
+      chance: 15
+
+  - type: sand
+    display-name: "<yellow>Sand Chicken"
+    item-model: "morechickens:chicken/sand"
+    lays: { material: SAND }
+    spawn:
+      biomes: ["#minecraft:is_jungle", "#minecraft:is_savanna"]
+      chance: 15
+
+  - type: quartz
+    display-name: "<white>Quartz Chicken"
+    item-model: "morechickens:chicken/quartz"
+    lays: { material: QUARTZ }
+    taught-by: QUARTZ
+    spawn:
+      biomes: [nether_wastes]
+      flock: { chance: 2, min: 3, max: 5 } # % of the new chunks
+
+  - type: yellow
+    display-name: "<yellow>Yellow Chicken"
+    item-model: "morechickens:chicken/yellow"
+    lays: { material: YELLOW_DYE }
+    taught-by: YELLOW_DYE
+
+  - type: red
+    display-name: "<red>Red Chicken"
+    item-model: "morechickens:chicken/red"
+    lays: { material: RED_DYE }
+    taught-by: RED_DYE
+
+  - type: green
+    display-name: "<dark_green>Green Chicken"
+    item-model: "morechickens:chicken/green"
+    lays: { material: GREEN_DYE }
+    taught-by: GREEN_DYE
+
+  - type: blue
+    display-name: "<blue>Blue Chicken"
+    item-model: "morechickens:chicken/blue"
+    lays: { material: BLUE_DYE }
+    taught-by: BLUE_DYE
+
+  - type: black
+    display-name: "<dark_gray>Black Chicken"
+    item-model: "morechickens:chicken/black"
+    lays: { material: BLACK_DYE }
+    taught-by: BLACK_DYE
+
+  # Tier 2
+  - type: coal
+    display-name: "<dark_gray>Coal Chicken"
+    item-model: "morechickens:chicken/coal"
+    lays: { material: COAL }
+    parents: [flint, log]
+
+  - type: iron
+    display-name: "<white>Iron Chicken"
+    item-model: "morechickens:chicken/iron"
+    lays: { material: IRON_INGOT }
+    parents: [flint, white]
+
+  - type: gunpowder
+    display-name: "<gray>Gunpowder Chicken"
+    item-model: "morechickens:chicken/gunpowder"
+    lays: { material: GUNPOWDER }
+    parents: [sand, flint]
+
+  - type: redstone
+    display-name: "<red>Redstone Chicken"
+    item-model: "morechickens:chicken/redstone"
+    lays: { material: REDSTONE }
+    parents: [red, sand]
+
+  - type: glowstone
+    display-name: "<yellow>Glowstone Chicken"
+    item-model: "morechickens:chicken/glowstone"
+    lays: { material: GLOWSTONE_DUST }
+    parents: [quartz, yellow]
+
+  - type: string
+    display-name: "<white>String Chicken"
+    item-model: "morechickens:chicken/string"
+    lays: { material: STRING }
+    parents: [black, log]
+
+  - type: snowball
+    display-name: "<white>Snowball Chicken"
+    item-model: "morechickens:chicken/snowball"
+    lays: { material: SNOWBALL }
+    parents: [blue, log]
+
+  - type: brown
+    display-name: "<#8b5a2b>Brown Chicken"
+    item-model: "morechickens:chicken/brown"
+    lays: { material: BROWN_DYE }
+    parents: [red, green]
+
+  - type: orange
+    display-name: "<gold>Orange Chicken"
+    item-model: "morechickens:chicken/orange"
+    lays: { material: ORANGE_DYE }
+    parents: [red, yellow]
+
+  - type: pink
+    display-name: "<light_purple>Pink Chicken"
+    item-model: "morechickens:chicken/pink"
+    lays: { material: PINK_DYE }
+    parents: [red, white]
+
+  - type: light_blue
+    display-name: "<aqua>Light Blue Chicken"
+    item-model: "morechickens:chicken/light_blue"
+    lays: { material: LIGHT_BLUE_DYE }
+    parents: [blue, white]
+
+  - type: lime
+    display-name: "<green>Lime Chicken"
+    item-model: "morechickens:chicken/lime"
+    lays: { material: LIME_DYE }
+    parents: [green, white]
+
+  - type: cyan
+    display-name: "<dark_aqua>Cyan Chicken"
+    item-model: "morechickens:chicken/cyan"
+    lays: { material: CYAN_DYE }
+    parents: [blue, green]
+
+  - type: gray
+    display-name: "<dark_gray>Gray Chicken"
+    item-model: "morechickens:chicken/gray"
+    lays: { material: GRAY_DYE }
+    parents: [black, white]
+
+  - type: purple
+    display-name: "<dark_purple>Purple Chicken"
+    item-model: "morechickens:chicken/purple"
+    lays: { material: PURPLE_DYE }
+    parents: [blue, red]
+
+  # Tier 3
+  - type: gold
+    display-name: "<gold>Gold Chicken"
+    item-model: "morechickens:chicken/gold"
+    lays: { material: GOLD_NUGGET }
+    parents: [iron, yellow]
+
+  - type: glass
+    display-name: "<aqua>Glass Chicken"
+    item-model: "morechickens:chicken/glass"
+    lays: { material: GLASS }
+    parents: [quartz, redstone]
+
+  - type: copper
+    display-name: "<gold>Copper Chicken"
+    item-model: "morechickens:chicken/copper"
+    lays: { material: COPPER_INGOT }
+    parents: [iron, orange]
+
+  - type: clay
+    display-name: "<gray>Clay Chicken"
+    item-model: "morechickens:chicken/clay"
+    lays: { material: CLAY_BALL }
+    parents: [snowball, sand]
+
+  - type: leather
+    display-name: "<gold>Leather Chicken"
+    item-model: "morechickens:chicken/leather"
+    lays: { material: LEATHER }
+    parents: [string, brown]
+
+  - type: nether_wart
+    display-name: "<dark_red>Nether Wart Chicken"
+    item-model: "morechickens:chicken/nether_wart"
+    lays: { material: NETHER_WART }
+    parents: [brown, glowstone]
+
+  - type: amethyst
+    display-name: "<light_purple>Amethyst Chicken"
+    item-model: "morechickens:chicken/amethyst"
+    lays: { material: AMETHYST_SHARD }
+    parents: [quartz, purple]
+
+  - type: water
+    display-name: "<blue>Water Chicken"
+    item-model: "morechickens:chicken/water"
+    lays: { material: WATER_BUCKET }
+    parents: [gunpowder, snowball]
+    time: 3 # three times longer: a bucket is worth three ingots
+
+  - type: lava
+    display-name: "<red>Lava Chicken"
+    item-model: "morechickens:chicken/lava"
+    lays: { material: LAVA_BUCKET }
+    parents: [coal, quartz]
+    time: 3 # three times longer: a bucket is worth three ingots
+
+  - type: light_gray
+    display-name: "<gray>Light Gray Chicken"
+    item-model: "morechickens:chicken/light_gray"
+    lays: { material: LIGHT_GRAY_DYE }
+    parents: [gray, white]
+
+  - type: magenta
+    display-name: "<light_purple>Magenta Chicken"
+    item-model: "morechickens:chicken/magenta"
+    lays: { material: MAGENTA_DYE }
+    parents: [purple, pink]
+
+  # Tier 4
+  - type: diamond
+    display-name: "<aqua>Diamond Chicken"
+    item-model: "morechickens:chicken/diamond"
+    lays: { material: DIAMOND }
+    parents: [glass, gold]
+
+  - type: slime
+    display-name: "<green>Slime Chicken"
+    item-model: "morechickens:chicken/slime"
+    lays: { material: SLIME_BALL }
+    parents: [clay, green]
+
+  - type: blaze
+    display-name: "<gold>Blaze Chicken"
+    item-model: "morechickens:chicken/blaze"
+    lays: { material: BLAZE_ROD }
+    parents: [gold, lava]
+
+  - type: obsidian
+    display-name: "<dark_purple>Obsidian Chicken"
+    item-model: "morechickens:chicken/obsidian"
+    lays: { material: OBSIDIAN }
+    parents: [water, lava]
+
+  - type: soul_sand
+    display-name: "<#8b5a2b>Soul Sand Chicken"
+    item-model: "morechickens:chicken/soul_sand"
+    lays: { material: SOUL_SAND }
+    parents: [nether_wart, sand]
+
+  - type: prismarine_shard
+    display-name: "<dark_aqua>Prismarine Shard Chicken"
+    item-model: "morechickens:chicken/prismarine_shard"
+    lays: { material: PRISMARINE_SHARD }
+    parents: [water, cyan]
+
+  # Tier 5
+  - type: emerald
+    display-name: "<green>Emerald Chicken"
+    item-model: "morechickens:chicken/emerald"
+    lays: { material: EMERALD }
+    parents: [diamond, green]
+
+  - type: ender
+    display-name: "<dark_aqua>Ender Chicken"
+    item-model: "morechickens:chicken/ender"
+    lays: { material: ENDER_PEARL }
+    parents: [diamond, nether_wart]
+
+  - type: ghast
+    display-name: "<white>Ghast Chicken"
+    item-model: "morechickens:chicken/ghast"
+    lays: { material: GHAST_TEAR }
+    parents: [blaze, white]
+
+  - type: magma
+    display-name: "<gold>Magma Chicken"
+    item-model: "morechickens:chicken/magma"
+    lays: { material: MAGMA_CREAM }
+    parents: [slime, blaze]
+
+  - type: prismarine_crystal
+    display-name: "<aqua>Prismarine Crystal Chicken"
+    item-model: "morechickens:chicken/prismarine_crystal"
+    lays: { material: PRISMARINE_CRYSTALS }
+    parents: [prismarine_shard, glowstone]
+
+  # Tier 6
+  - type: xp
+    display-name: "<green>Experience Chicken"
+    item-model: "morechickens:chicken/xp"
+    lays: { material: EXPERIENCE_BOTTLE }
+    parents: [emerald, lime]
