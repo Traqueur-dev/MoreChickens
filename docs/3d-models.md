@@ -17,6 +17,18 @@ Babies use the same model at half its size. A chicken with a model does not show
 
 If the model does not exist, you see the chicken of Minecraft and the console says which model is missing.
 
+## The example models
+
+The [example for BetterModel](../examples/bettermodel) has a model for each chicken of MoreChickens, except the normal one. They walk, move their wings, and look around.
+
+![The 48 chickens](../examples/bettermodel/preview.png)
+
+1. Install one of the [example packs](machines.md#give-them-their-own-look) first: the items of the chickens come from there.
+2. Copy the folder `plugins` of the example over the one of your server. It replaces `chickens.yml`: if you changed yours, only copy the lines `model:`.
+3. Restart the server. BetterModel makes its resource pack, `plugins/BetterModel/build.zip`, which the players need too. CraftEngine adds it to its own: run `/ce reload all`. Otherwise, look at how to merge two packs in the plugin that sends yours.
+
+They are made from the chicken of [Roost](https://github.com/timrwood/roost), under the MIT license. Keep the file `LICENSE-roost.txt` if you share them.
+
 ## The item
 
 For the item of a caught chicken, use a model of your resource pack:

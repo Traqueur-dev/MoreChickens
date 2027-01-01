@@ -12,6 +12,7 @@ New here? Install the plugin with the [README](../README.md#install), then follo
 - [Roost, breeder and collector](machines.md)
 - [Recipes](recipes.md)
 - [Use Nexo, Oraxen, ItemsAdder or CraftEngine items](custom-items.md)
+- [Resource pack without any other plugin](resource-pack.md)
 - [3D models with ModelEngine or BetterModel](3d-models.md)
 
 ## Reference

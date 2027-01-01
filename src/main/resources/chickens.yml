@@ -53,6 +53,16 @@ chickens:
     lays: { material: GREEN_DYE }
     taught-by: GREEN_DYE
 
+  - type: blue
+    display-name: "<blue>Blue Chicken"
+    lays: { material: BLUE_DYE }
+    taught-by: BLUE_DYE
+
+  - type: black
+    display-name: "<dark_gray>Black Chicken"
+    lays: { material: BLACK_DYE }
+    taught-by: BLACK_DYE
+
   # Tier 2
   - type: coal
     display-name: "<dark_gray>Coal Chicken"
@@ -79,6 +89,56 @@ chickens:
     lays: { material: GLOWSTONE_DUST }
     parents: [quartz, yellow]
 
+  - type: string
+    display-name: "<white>String Chicken"
+    lays: { material: STRING }
+    parents: [black, log]
+
+  - type: snowball
+    display-name: "<white>Snowball Chicken"
+    lays: { material: SNOWBALL }
+    parents: [blue, log]
+
+  - type: brown
+    display-name: "<#8b5a2b>Brown Chicken"
+    lays: { material: BROWN_DYE }
+    parents: [red, green]
+
+  - type: orange
+    display-name: "<gold>Orange Chicken"
+    lays: { material: ORANGE_DYE }
+    parents: [red, yellow]
+
+  - type: pink
+    display-name: "<light_purple>Pink Chicken"
+    lays: { material: PINK_DYE }
+    parents: [red, white]
+
+  - type: light_blue
+    display-name: "<aqua>Light Blue Chicken"
+    lays: { material: LIGHT_BLUE_DYE }
+    parents: [blue, white]
+
+  - type: lime
+    display-name: "<green>Lime Chicken"
+    lays: { material: LIME_DYE }
+    parents: [green, white]
+
+  - type: cyan
+    display-name: "<dark_aqua>Cyan Chicken"
+    lays: { material: CYAN_DYE }
+    parents: [blue, green]
+
+  - type: gray
+    display-name: "<dark_gray>Gray Chicken"
+    lays: { material: GRAY_DYE }
+    parents: [black, white]
+
+  - type: purple
+    display-name: "<dark_purple>Purple Chicken"
+    lays: { material: PURPLE_DYE }
+    parents: [blue, red]
+
   # Tier 3
   - type: gold
     display-name: "<gold>Gold Chicken"
@@ -90,14 +150,112 @@ chickens:
     lays: { material: GLASS }
     parents: [quartz, redstone]
 
+  - type: copper
+    display-name: "<gold>Copper Chicken"
+    lays: { material: COPPER_INGOT }
+    parents: [iron, orange]
+
+  - type: clay
+    display-name: "<gray>Clay Chicken"
+    lays: { material: CLAY_BALL }
+    parents: [snowball, sand]
+
+  - type: leather
+    display-name: "<gold>Leather Chicken"
+    lays: { material: LEATHER }
+    parents: [string, brown]
+
+  - type: nether_wart
+    display-name: "<dark_red>Nether Wart Chicken"
+    lays: { material: NETHER_WART }
+    parents: [brown, glowstone]
+
+  - type: amethyst
+    display-name: "<light_purple>Amethyst Chicken"
+    lays: { material: AMETHYST_SHARD }
+    parents: [quartz, purple]
+
+  - type: water
+    display-name: "<blue>Water Chicken"
+    lays: { material: WATER_BUCKET }
+    parents: [gunpowder, snowball]
+    time: 3 # three times longer: a bucket is worth three ingots
+
+  - type: lava
+    display-name: "<red>Lava Chicken"
+    lays: { material: LAVA_BUCKET }
+    parents: [coal, quartz]
+    time: 3 # three times longer: a bucket is worth three ingots
+
+  - type: light_gray
+    display-name: "<gray>Light Gray Chicken"
+    lays: { material: LIGHT_GRAY_DYE }
+    parents: [gray, white]
+
+  - type: magenta
+    display-name: "<light_purple>Magenta Chicken"
+    lays: { material: MAGENTA_DYE }
+    parents: [purple, pink]
+
   # Tier 4
   - type: diamond
     display-name: "<aqua>Diamond Chicken"
     lays: { material: DIAMOND }
     parents: [glass, gold]
 
+  - type: slime
+    display-name: "<green>Slime Chicken"
+    lays: { material: SLIME_BALL }
+    parents: [clay, green]
+
+  - type: blaze
+    display-name: "<gold>Blaze Chicken"
+    lays: { material: BLAZE_ROD }
+    parents: [gold, lava]
+
+  - type: obsidian
+    display-name: "<dark_purple>Obsidian Chicken"
+    lays: { material: OBSIDIAN }
+    parents: [water, lava]
+
+  - type: soul_sand
+    display-name: "<#8b5a2b>Soul Sand Chicken"
+    lays: { material: SOUL_SAND }
+    parents: [nether_wart, sand]
+
+  - type: prismarine_shard
+    display-name: "<dark_aqua>Prismarine Shard Chicken"
+    lays: { material: PRISMARINE_SHARD }
+    parents: [water, cyan]
+
   # Tier 5
   - type: emerald
     display-name: "<green>Emerald Chicken"
     lays: { material: EMERALD }
     parents: [diamond, green]
+
+  - type: ender
+    display-name: "<dark_aqua>Ender Chicken"
+    lays: { material: ENDER_PEARL }
+    parents: [diamond, nether_wart]
+
+  - type: ghast
+    display-name: "<white>Ghast Chicken"
+    lays: { material: GHAST_TEAR }
+    parents: [blaze, white]
+
+  - type: magma
+    display-name: "<gold>Magma Chicken"
+    lays: { material: MAGMA_CREAM }
+    parents: [slime, blaze]
+
+  - type: prismarine_crystal
+    display-name: "<aqua>Prismarine Crystal Chicken"
+    lays: { material: PRISMARINE_CRYSTALS }
+    parents: [prismarine_shard, glowstone]
+
+  # Tier 6
+  - type: xp
+    display-name: "<green>Experience Chicken"
+    lays: { material: EXPERIENCE_BOTTLE }
+    parents: [emerald, lime]

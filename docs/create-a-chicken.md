@@ -1,16 +1,16 @@
 # Create a chicken
 
-In this guide you add an amethyst chicken, which comes from a quartz chicken and a diamond chicken.
+In this guide you add a netherite chicken, which comes from a diamond chicken and an obsidian chicken.
 
 ## 1. Add it to the file
 
 Open `plugins/MoreChickens/chickens.yml` and add this at the end:
 
 ```yaml
-  - type: amethyst
-    display-name: "<light_purple>Amethyst Chicken"
-    lays: { material: AMETHYST_SHARD }
-    parents: [quartz, diamond]
+  - type: netherite
+    display-name: "<dark_gray>Netherite Chicken"
+    lays: { material: NETHERITE_SCRAP }
+    parents: [diamond, obsidian]
 ```
 
 | Line | What it does |
@@ -29,7 +29,7 @@ Run `/morechickens reload`. If you made a mistake, the message says what to fix,
 ## 3. Try it
 
 ```
-/morechickens spawn amethyst
+/morechickens spawn netherite
 ```
 
 ## Next

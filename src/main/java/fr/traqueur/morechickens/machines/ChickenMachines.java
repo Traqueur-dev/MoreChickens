@@ -13,9 +13,11 @@ import fr.traqueur.morechickens.settings.RoostOptions;
 import fr.traqueur.structura.api.Loadable;
 import fr.traqueur.structura.api.Structura;
 import fr.traqueur.structura.exceptions.StructuraException;
+import org.bukkit.NamespacedKey;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.Nullable;
 import org.yaml.snakeyaml.Yaml;
@@ -35,6 +37,9 @@ public final class ChickenMachines {
     private final Items items;
     private final Ingenia ingenia;
     private final MachineLoader loader;
+    private final MachineDisplays shown;
+    // Where Ingenia writes the key of a machine on its item
+    private final NamespacedKey marker;
     // The machines that the collectors empty, and the seeds of the breeders
     private final Set<String> collected = new TreeSet<>();
     private final Set<String> seeds = new TreeSet<>();
@@ -44,12 +49,14 @@ public final class ChickenMachines {
         this.plugin = plugin;
         this.items = items;
         this.ingenia = Ingenia.create(plugin);
+        this.shown = new MachineDisplays(plugin, this.ingenia, chickens);
+        this.marker = new NamespacedKey(plugin, "machine");
         this.ingenia.registerProcessor("roost", options ->
-                new RoostProcessor(chickens, readOptions(options, RoostOptions.class)));
+                new RoostProcessor(chickens, readOptions(options, RoostOptions.class), this.shown));
         this.ingenia.registerProcessor("breeder", options -> {
             BreederOptions breeder = readOptions(options, BreederOptions.class);
             this.seeds.addAll(breeder.seeds());
-            return new BreederProcessor(chickens, breeder, items);
+            return new BreederProcessor(chickens, breeder, items, this.shown);
         });
         this.ingenia.registerProcessor("collector", options -> {
             CollectorOptions collector = readOptions(options, CollectorOptions.class);
@@ -87,6 +94,7 @@ public final class ChickenMachines {
         this.collected.clear();
         this.seeds.clear();
         this.types = this.loader.load().loaded();
+        this.shown.start();
         this.ids().forEach(this.collected::remove);
         this.collected.forEach(id ->
                 this.plugin.getSLF4JLogger().warn("The collectors empty '{}', which is not a machine of the folder machines", id));
@@ -101,12 +109,21 @@ public final class ChickenMachines {
         return this.types.stream().map(type -> type.key().getKey()).toList();
     }
 
+    /**
+     * Finds the machine that an item places, even when it was renamed.
+     */
+    public Optional<MachineType> from(ItemStack item) {
+        String key = item.getPersistentDataContainer().get(this.marker, PersistentDataType.STRING);
+        return this.types.stream().filter(type -> type.key().toString().equals(key)).findFirst();
+    }
+
     public boolean isMachine(@Nullable ItemStack item) {
-        return item != null && this.types.stream().anyMatch(type -> type.item().isSimilar(item));
+        return item != null && this.from(item).isPresent();
     }
 
     /** Closes the menus and saves the machines. */
     public void close() {
+        this.shown.close();
         this.ingenia.close();
     }
 

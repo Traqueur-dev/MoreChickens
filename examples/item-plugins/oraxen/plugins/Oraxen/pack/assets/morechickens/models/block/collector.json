@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "morechickens:block/plain_face",
+    "down": "morechickens:block/plain_face",
+    "up": "morechickens:block/plain_face",
+    "north": "morechickens:block/slat_side",
+    "east": "morechickens:block/slat_side",
+    "south": "morechickens:block/slat_side",
+    "west": "morechickens:block/slat_side"
+  }
+}

@@ -48,10 +48,6 @@ allprojects {
 }
 
 repositories {
-    // Until Ingenia 0.1.0 is on Maven Central: run "./gradlew publishToMavenLocal" in its repository first
-    mavenLocal {
-        content { includeGroup("dev.traqueur.ingenia") }
-    }
     maven("https://mvn.lumine.io/repository/maven-public/")
     maven("https://repo.oraxen.com/releases")
     maven("https://repo.nexomc.com/releases")
@@ -62,10 +58,8 @@ repositories {
 dependencies {
     implementation(project(":api"))
 
-    // Downloaded at startup by MoreChickensLoader, which reads them in plugin.yml.
-    compileOnly(libs.bundles.downloaded)
-
     // Shaded into the jar and relocated: two plugins can use two versions
+    implementation(libs.bundles.libraries)
     implementation(libs.ingenia)
 
     // Provided by the server, used to turn debug messages on.
@@ -95,7 +89,13 @@ tasks {
     shadowJar {
         archiveClassifier.set("")
         destinationDirectory.set(targetFolder)
-        relocate("fr.traqueur.ingenia", "fr.traqueur.morechickens.libs.ingenia")
+        // The server downloads it, see plugin.yml
+        dependencies {
+            exclude(dependency("org.yaml:snakeyaml"))
+        }
+        for (library in listOf("commands", "ingenia", "recipes", "structura")) {
+            relocate("fr.traqueur.$library", "fr.traqueur.morechickens.libs.$library")
+        }
         manifest {
             // Skips a useless conversion by Paper
             attributes["paperweight-mappings-namespace"] = "mojang"
@@ -111,9 +111,9 @@ tasks {
         val pluginProperties = mapOf(
             "version" to project.version,
             "minecraft" to libs.versions.minecraft.get(),
-            "libraries" to libs.bundles.downloaded.get().joinToString { "\"$it\"" }
+            "snakeyaml" to libs.versions.snakeyaml.get()
         )
-        // Without this, a new library alone would not write plugin.yml again
+        // Without this, a new version alone would not write plugin.yml again
         inputs.properties(pluginProperties)
         filesMatching("plugin.yml") {
             expand(pluginProperties)

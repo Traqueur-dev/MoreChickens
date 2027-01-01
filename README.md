@@ -33,13 +33,7 @@ Then follow the [quick start](docs/quick-start.md): first chicken and first reso
 
 ## Build from source
 
-The plugin uses [Ingenia](https://github.com/Traqueur-dev/Ingenia), which is not on Maven Central yet. Run this in a copy of its repository first, with Java 21 and Java 25 installed:
-
-```
-./gradlew publishToMavenLocal
-```
-
-Then, in this repository:
+With Java 21 installed:
 
 ```
 ./gradlew build
@@ -50,6 +44,8 @@ The jar is in the `target/` folder.
 ## Credits
 
 The idea and much of the gameplay come from [Roost](https://github.com/timrwood/roost) and [Chickens](https://github.com/setycz/chickensmod). MoreChickens is an independent project, not made or supported by their authors: please report problems [here](https://github.com/Traqueur-dev/MoreChickens/issues), not to them.
+
+The [example packs](docs/machines.md#give-them-their-own-look) use the textures and the models of Roost, under its [MIT license](examples/resource-pack/LICENSE-roost.txt).
 
 ## Help
 

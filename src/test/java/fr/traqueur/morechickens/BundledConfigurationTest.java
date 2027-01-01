@@ -46,8 +46,9 @@ class BundledConfigurationTest {
         Map<String, Integer> tiers = Genetics.tiers(chickens.values().stream()
                 .collect(Collectors.toMap(ChickenSettings::type, ChickenSettings::parents)));
 
-        assertEquals(18, chickens.size());
+        assertEquals(49, chickens.size());
         assertEquals(5, tiers.get("emerald"));
+        assertEquals(6, tiers.get("xp"));
         for (ChickenSettings chicken : chickens.values()) {
             assertMaterial(chicken.lays().material());
             assertTrue(chicken.type().equals(ChickenType.NORMAL) || chicken.spawn() != null

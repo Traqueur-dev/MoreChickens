@@ -20,6 +20,12 @@ public final class Keys {
     /** Set on the chicken catcher. */
     public static final NamespacedKey CATCHER = key("catcher");
 
+    /** In a chunk, the roosts that show their chickens: their place, then the model. */
+    public static final NamespacedKey ROOSTS = key("roosts");
+
+    /** In a chunk, the breeders that close their curtains: their place, then the model. */
+    public static final NamespacedKey BREEDERS = key("breeders");
+
     private Keys() {
     }
 

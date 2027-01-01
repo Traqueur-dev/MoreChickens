@@ -14,6 +14,7 @@ import fr.traqueur.morechickens.hooks.items.Items;
 import fr.traqueur.morechickens.hooks.models.Models;
 import fr.traqueur.morechickens.listeners.ChickenListener;
 import fr.traqueur.morechickens.listeners.CraftingListener;
+import fr.traqueur.morechickens.listeners.RecipeBookListener;
 import fr.traqueur.morechickens.listeners.SpawnListener;
 import fr.traqueur.morechickens.machines.ChickenMachines;
 import fr.traqueur.morechickens.recipes.ItemProviderRecipeHook;
@@ -45,6 +46,7 @@ public final class MoreChickens extends JavaPlugin {
     private ChickenMachines machines;
     private RecipesAPI recipesAPI;
     private RecipeLoader recipeLoader;
+    private RecipeBookListener recipeBook;
     private boolean filesLoaded;
     private CommandManager<CommandSender> commandManager;
 
@@ -62,6 +64,7 @@ public final class MoreChickens extends JavaPlugin {
         this.machines = new ChickenMachines(this, this.chickens, items);
         this.recipesAPI = new RecipesAPI(this, this.chickens.settings().debug());
         this.recipesAPI.registerHook(new MoreChickensHook(this.chickens, this.machines));
+        this.recipeBook = new RecipeBookListener(this.getServer(), this.recipesAPI::recipes);
         this.recipeLoader = this.recipesAPI.createLoader().addFolder("recipes");
         items.enable(this, hook -> {
             this.recipesAPI.registerHook(new ItemProviderRecipeHook(hook));
@@ -82,6 +85,7 @@ public final class MoreChickens extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new SpawnListener(this), this);
         // After RecipesAPI, which has to choose its recipe first
         this.getServer().getPluginManager().registerEvents(new CraftingListener(this.chickens, this.machines), this);
+        this.getServer().getPluginManager().registerEvents(this.recipeBook, this);
         models.enable(this, this.chickens::refreshAll);
         this.chickens.refreshAll();
 
@@ -123,6 +127,7 @@ public final class MoreChickens extends JavaPlugin {
         this.machines.load();
         this.recipeLoader.load();
         this.chickens.checkItems();
+        this.recipeBook.unlockForOnlinePlayers();
         this.filesLoaded = true;
     }
 

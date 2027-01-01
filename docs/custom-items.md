@@ -26,7 +26,7 @@ If you leave out `name` and `lore`, the item keeps the ones of its plugin.
 - The catcher and the item of the chickens, in `config.yml`
 - The seeds of the breeder
 - The recipes
-- The block of a machine. It has to be a block, not furniture. [Example packs](machines.md#give-them-their-own-look) are ready for Nexo, ItemsAdder and CraftEngine
+- The block of a machine. It has to be a block, not furniture. [Example packs](machines.md#give-them-their-own-look) are ready for Nexo, Oraxen, ItemsAdder and CraftEngine
 
 ## If an item is missing
 

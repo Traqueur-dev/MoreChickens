@@ -44,7 +44,7 @@ public record MoreChickensHook(ChickenManagerImpl chickens, ChickenMachines mach
         if (id.equalsIgnoreCase(ANY_CHICKEN)) {
             return this.chickens.isChicken(item);
         }
-        return this.machines.get(id).filter(machine -> machine.item().isSimilar(item)).isPresent()
+        return this.machines.from(item).filter(machine -> machine.key().getKey().equalsIgnoreCase(id)).isPresent()
                 || this.chickens.get(item).filter(data -> data.type().type().equals(id)).isPresent();
     }
 }

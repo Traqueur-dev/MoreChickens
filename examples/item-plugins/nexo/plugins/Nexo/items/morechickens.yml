@@ -2,10 +2,7 @@ roost:
   itemname: "<gold>Roost"
   material: PAPER
   Pack:
-    parent_model: block/cube_column
-    textures:
-      side: morechickens:block/roost_side
-      end: morechickens:block/roost_top
+    model: morechickens:block/roost
   Mechanics:
     custom_block:
       type: NOTEBLOCK
@@ -17,10 +14,7 @@ breeder:
   itemname: "<gold>Breeder"
   material: PAPER
   Pack:
-    parent_model: block/cube_column
-    textures:
-      side: morechickens:block/breeder_side
-      end: morechickens:block/breeder_top
+    model: morechickens:block/breeder
   Mechanics:
     custom_block:
       type: NOTEBLOCK
@@ -32,10 +26,7 @@ collector:
   itemname: "<gold>Collector"
   material: PAPER
   Pack:
-    parent_model: block/cube_column
-    textures:
-      side: morechickens:block/collector_side
-      end: morechickens:block/collector_top
+    model: morechickens:block/collector
   Mechanics:
     custom_block:
       type: NOTEBLOCK

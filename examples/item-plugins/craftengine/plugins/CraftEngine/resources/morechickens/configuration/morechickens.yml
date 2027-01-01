@@ -31,11 +31,6 @@ items:
           auto_state: solid
           model:
             path: morechickens:block/roost
-            generation:
-              parent: minecraft:block/cube_column
-              textures:
-                side: morechickens:block/roost_side
-                end: morechickens:block/roost_top
 
   morechickens:breeder:
     data:
@@ -69,11 +64,6 @@ items:
           auto_state: solid
           model:
             path: morechickens:block/breeder
-            generation:
-              parent: minecraft:block/cube_column
-              textures:
-                side: morechickens:block/breeder_side
-                end: morechickens:block/breeder_top
 
   morechickens:collector:
     data:
@@ -107,8 +97,3 @@ items:
           auto_state: solid
           model:
             path: morechickens:block/collector
-            generation:
-              parent: minecraft:block/cube_column
-              textures:
-                side: morechickens:block/collector_side
-                end: morechickens:block/collector_top

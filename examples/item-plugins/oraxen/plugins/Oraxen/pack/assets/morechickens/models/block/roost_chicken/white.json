@@ -1,0 +1,7 @@
+{
+  "parent": "morechickens:block/roost_chicken/normal",
+  "textures": {
+    "chicken": "morechickens:block/chicken/white",
+    "particle": "morechickens:block/chicken/white"
+  }
+}

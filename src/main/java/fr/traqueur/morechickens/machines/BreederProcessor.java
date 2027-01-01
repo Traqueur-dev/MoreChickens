@@ -21,7 +21,8 @@ import java.util.stream.Collectors;
 /**
  * The work of a breeder: its two parents stay there, and each birth takes seeds.
  */
-record BreederProcessor(ChickenManagerImpl chickens, BreederOptions options, Items items, Set<String> seeds) implements Processor {
+record BreederProcessor(ChickenManagerImpl chickens, BreederOptions options, Items items, Set<String> seeds,
+                        MachineDisplays shown) implements Processor {
 
     private static final String FIRST = "parent-1";
     private static final String SECOND = "parent-2";
@@ -34,8 +35,8 @@ record BreederProcessor(ChickenManagerImpl chickens, BreederOptions options, Ite
         }
     }
 
-    BreederProcessor(ChickenManagerImpl chickens, BreederOptions options, Items items) {
-        this(chickens, options, items, options.seeds().stream().map(Items::name).collect(Collectors.toUnmodifiableSet()));
+    BreederProcessor(ChickenManagerImpl chickens, BreederOptions options, Items items, MachineDisplays shown) {
+        this(chickens, options, items, options.seeds().stream().map(Items::name).collect(Collectors.toUnmodifiableSet()), shown);
     }
 
     @Override
@@ -51,6 +52,7 @@ record BreederProcessor(ChickenManagerImpl chickens, BreederOptions options, Ite
     @Override
     public Optional<Job> next(ItemStack input, Machine machine) {
         return this.parent(machine, FIRST).flatMap(first -> this.parent(machine, SECOND).map(second -> {
+            this.shown.watch(machine.location().getBlock(), MachineDisplays.Kind.CURTAINS, this.options.curtainModel());
             GlobalSettings.Range time = this.chickens.settings().layTime();
             // The slowest parent decides
             double work = Math.max(WorkTime.work(first.chicken(), time.draw()), WorkTime.work(second.chicken(), time.draw()));

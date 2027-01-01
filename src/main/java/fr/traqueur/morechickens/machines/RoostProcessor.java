@@ -13,7 +13,7 @@ import java.util.Optional;
 /**
  * The work of a roost: its chickens stay there and lay their resource without end.
  */
-record RoostProcessor(ChickenManagerImpl chickens, RoostOptions options) implements Processor {
+record RoostProcessor(ChickenManagerImpl chickens, RoostOptions options, MachineDisplays shown) implements Processor {
 
     @Override
     public boolean accepts(ItemStack item) {
@@ -24,6 +24,7 @@ record RoostProcessor(ChickenManagerImpl chickens, RoostOptions options) impleme
     public Optional<Job> next(ItemStack input, Machine machine) {
         int count = input.getAmount();
         return this.chickens.get(input).map(chicken -> {
+            this.shown.watch(machine.location().getBlock(), MachineDisplays.Kind.CHICKENS, this.options.chickenModel());
             double work = WorkTime.work(chicken, this.chickens.settings().layTime().draw());
             return new Job(0, WorkTime.ticks(work, WorkTime.power(chicken, count), this.options.speed()), done -> {
                 // This time was for all of them: the ones that are left did not work enough

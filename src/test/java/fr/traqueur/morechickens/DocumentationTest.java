@@ -15,6 +15,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -32,10 +34,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class DocumentationTest {
 
     private static final Path DOCS = Path.of("docs");
+    private static final List<Path> PACKS = Stream.of("resource-pack", "item-plugins/nexo", "item-plugins/oraxen",
+            "item-plugins/itemsadder", "item-plugins/craftengine").map(Path.of("examples")::resolve).toList();
     private static final Pattern JAVA_BLOCK = Pattern.compile("```java\\R(.*?)```", Pattern.DOTALL);
     private static final Pattern CLASS_NAME = Pattern.compile("public class (\\w+)");
     private static final Pattern LINK = Pattern.compile("]\\((?!https?:)([^)#]*)(?:#([^)]+))?\\)");
     private static final Pattern TITLE = Pattern.compile("^#+ (.+)$", Pattern.MULTILINE);
+    private static final Pattern MODEL = Pattern.compile("(?:item|chicken|curtain)-model: \"morechickens:([^\"]+)\"");
     private static final Pattern MESSAGE_ROW = Pattern.compile("^\\| `([a-z-]+)` \\|", Pattern.MULTILINE);
 
     @Test
@@ -93,17 +98,111 @@ class DocumentationTest {
     }
 
     @Test
-    void examplePacksOnlyChangeTheBlockOfTheMachines() throws IOException {
-        for (String plugin : List.of("nexo", "itemsadder", "craftengine")) {
-            for (String machine : List.of("roost", "breeder", "collector")) {
-                assertEquals(withoutBlock(Path.of("src/main/resources/machines", machine + ".yml")),
-                        withoutBlock(Path.of("examples/item-plugins", plugin, "plugins/MoreChickens/machines", machine + ".yml")));
+    void examplePacksOnlyChangeTheLooks() throws IOException {
+        for (Path pack : PACKS) {
+            Path files = pack.resolve("plugins/MoreChickens");
+            for (String file : List.of("config.yml", "chickens.yml", "machines/roost.yml", "machines/breeder.yml", "machines/collector.yml")) {
+                assertEquals(withoutLooks(Path.of("src/main/resources", file)), withoutLooks(files.resolve(file)), pack + ", " + file);
             }
         }
     }
 
-    private static List<String> withoutBlock(Path machine) throws IOException {
-        return Files.readAllLines(machine).stream().filter(line -> !line.startsWith("  block:")).toList();
+    @Test
+    void examplePacksHaveTheModelsOfTheirFiles() throws IOException {
+        for (Path pack : PACKS) {
+            Path assets;
+            try (Stream<Path> folders = Files.walk(pack)) {
+                assets = folders.filter(folder -> folder.endsWith("assets/morechickens")).findFirst().orElseThrow();
+            }
+            for (String file : List.of("config.yml", "chickens.yml", "machines/roost.yml", "machines/breeder.yml")) {
+                List<String> models = MODEL.matcher(Files.readString(pack.resolve("plugins/MoreChickens").resolve(file))).results()
+                        .map(model -> model.group(1))
+                        .toList();
+                assertFalse(models.isEmpty(), "no model in " + file + " of " + pack);
+                for (String model : models) {
+                    Path item = assets.resolve("items").resolve(model + ".json");
+                    assertTrue(Files.exists(item), item + " does not exist");
+                }
+            }
+        }
+    }
+
+    @Test
+    void examplePacksHaveTheSameChickens() throws IOException {
+        Map<String, String> expected = null;
+        for (Path pack : PACKS) {
+            Path assets;
+            try (Stream<Path> folders = Files.walk(pack)) {
+                assets = folders.filter(folder -> folder.endsWith("assets/morechickens")).findFirst().orElseThrow();
+            }
+            String roost = Files.readString(assets.resolve("items/roost_chicken.json"));
+            Map<String, String> chickens = new TreeMap<>();
+            try (Stream<Path> items = Files.list(assets.resolve("items/chicken"))) {
+                for (Path item : items.toList()) {
+                    String type = item.getFileName().toString().replace(".json", "");
+                    chickens.put(type, Files.readString(item));
+                    assertTrue(roost.contains("morechickens:block/roost_chicken/" + type + "\""), type + " is not in the roost of " + pack);
+                    for (String file : List.of("models/item/chicken/%s.json", "models/block/roost_chicken/%s.json",
+                            "textures/item/chicken/%s.png", "textures/block/chicken/%s.png")) {
+                        assertTrue(Files.exists(assets.resolve(file.formatted(type))), file.formatted(type) + " is not in " + pack);
+                    }
+                }
+            }
+            if (expected == null) {
+                expected = chickens;
+            }
+            assertEquals(expected, chickens, pack.toString());
+        }
+    }
+
+    @Test
+    void examplePacksKeepTheSlotsOfTheMenus() throws IOException {
+        for (Path pack : PACKS) {
+            for (String file : List.of("machines/roost.yml", "machines/breeder.yml", "machines/collector.yml")) {
+                assertEquals(slots(Path.of("src/main/resources", file)), slots(pack.resolve("plugins/MoreChickens").resolve(file)), pack + ", " + file);
+            }
+        }
+    }
+
+    /** How many times each letter is in the layout of a menu. */
+    private static Map<Character, Long> slots(Path file) throws IOException {
+        Map<Character, Long> slots = Files.readAllLines(file).stream()
+                .filter(line -> line.startsWith("    - \""))
+                .flatMap(line -> line.strip().substring(3).chars().mapToObj(letter -> (char) letter))
+                .filter(Character::isLetter)
+                .collect(Collectors.groupingBy(letter -> letter, TreeMap::new, Collectors.counting()));
+        assertFalse(slots.isEmpty(), "no layout in " + file);
+        return slots;
+    }
+
+    @Test
+    void everyChickenHasItsExampleModel() throws IOException {
+        Path example = Path.of("examples/bettermodel/plugins");
+        Path chickens = example.resolve("MoreChickens/chickens.yml");
+        assertEquals(withoutLooks(Path.of("src/main/resources/chickens.yml")), withoutLooks(chickens));
+
+        List<String> models = Pattern.compile("^    model: (\\S+)$", Pattern.MULTILINE).matcher(Files.readString(chickens)).results()
+                .map(model -> model.group(1) + ".bbmodel")
+                .sorted()
+                .toList();
+        try (Stream<Path> files = Files.list(example.resolve("BetterModel/models"))) {
+            assertEquals(files.map(file -> file.getFileName().toString()).sorted().toList(), models);
+        }
+    }
+
+    private static List<String> withoutLooks(Path file) throws IOException {
+        List<String> lines = new ArrayList<>();
+        boolean menu = false;
+        for (String line : Files.readAllLines(file)) {
+            if (!line.isEmpty() && !line.startsWith(" ")) {
+                menu = line.equals("menu:");
+            }
+            if (!menu && !line.startsWith("  block:") && !line.strip().startsWith("item-model:") && !line.startsWith("    model:")
+                    && !line.startsWith("  chicken-model:") && !line.startsWith("  curtain-model:")) {
+                lines.add(line);
+            }
+        }
+        return lines;
     }
 
     private static List<Path> pages() throws IOException {

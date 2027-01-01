@@ -45,6 +45,8 @@ Each file of `plugins/MoreChickens/machines/` is a machine, and its name is the 
 | `processor` | `options` | What it does |
 |-------------|-----------|--------------|
 | `roost`, `breeder` | `speed` | `2.0` is twice as fast |
+| `breeder` | `curtain-model` | The model of the [curtains closed while it works](#close-the-curtains-of-the-breeder). Without it, nothing is shown |
+| `roost` | `chicken-model` | The model of the [chickens shown inside](#show-the-chickens-in-the-roost). Without it, nothing is shown |
 | `breeder` | `seeds` | The [items](custom-items.md) it eats |
 | `breeder` | `seeds-per-birth` | From 1 to 64 |
 | `collector` | `from` | The names of the machines to empty, such as `[roost, breeder]` |
@@ -61,12 +63,56 @@ If you remove the file of a machine, those already placed stop and keep what is 
 
 ## Give them their own look
 
-The [example packs](../examples/item-plugins) have a texture for the three machines. There is one for Nexo, one for ItemsAdder and one for CraftEngine.
+Without any other plugin, use the [resource pack](resource-pack.md).
 
-![The roost, the breeder and the collector](../examples/item-plugins/preview.png)
+With another plugin, the [example packs](../examples/item-plugins) have the three machines, with the chickens inside the roost, the catcher and the caught chickens. There is one for Nexo, one for Oraxen, one for ItemsAdder and one for CraftEngine. The one for Oraxen needs Oraxen 1.221.0 or newer.
+
+![The roost, the breeder, the collector, the catcher and the chickens](../examples/item-plugins/preview.png)
 
 1. Start the server once with MoreChickens and the other plugin, so that they create their files, then stop it.
-2. Copy the folder `plugins` of the pack over the one of your server. It replaces the three files of `MoreChickens/machines/`: if you changed them, only copy the line `block:`.
-3. Start the server. If the players do not see the textures, look at how the other plugin sends its resource pack.
+2. Copy the folder `plugins` of the pack over the one of your server. It replaces `config.yml`, `chickens.yml` and the three files of `machines/` in `MoreChickens`: if you changed them, only copy the lines `item-model:`, `block:`, `chicken-model:` and `curtain-model:`, and the part `menu:`.
+3. Start the server. With CraftEngine, then run `/ce reload all`: it does not update its resource pack on its own. If the players do not see the textures, look at how the other plugin sends its resource pack. With Oraxen, the blocks use the variations 360 to 362 of the note block: if one of yours has the same number, change it in `Oraxen/items/morechickens.yml`.
 
 The machines already placed on the old blocks stop: take them back before.
+
+The textures and the models come from [Roost](https://github.com/timrwood/roost), by Tim Wood and David Vierra, under the MIT license. Keep the file `LICENSE-roost.txt` if you share a pack.
+
+## Show the chickens in the roost
+
+With `chicken-model` in the `options` of a roost, a chicken of the right type stands inside while there are some. All the packs above have it:
+
+```yaml
+options:
+  speed: 1.0
+  chicken-model: "morechickens:roost_chicken"
+```
+
+It is an [item model](https://minecraft.wiki/w/Items_model_definition), `assets/morechickens/items/roost_chicken.json` here. It gets the type of the chicken as the first text of its custom model data, so that one file gives a model to each type. A type that is not in this file looks like a normal chicken: add yours to `cases`.
+
+It looks at the front of the block, or at a free side when the block has no front. The block has to be hollow in the resource pack, otherwise it hides the chicken. Players without the resource pack see a pink and black cube.
+
+## Close the curtains of the breeder
+
+With `curtain-model` in the `options` of a breeder, its curtains are closed while it works: two chickens, seeds, and room for the child. They open again as soon as it stops. All the packs above have it:
+
+```yaml
+options:
+  curtain-model: "morechickens:breeder_curtains"
+```
+
+It is an item model too, and the block has to be hollow for it as well.
+
+## Give them a menu like Minecraft
+
+With a resource pack, the glass panes disappear and the arrow fills up while the machine works:
+
+![The menus of the roost and the breeder](../examples/resource-pack/menus.png)
+
+All the packs above have these menus. The collector has no panes and no arrow: it already looks like a chest. To use them in a machine that you changed, copy the part `menu:` of its file in the pack.
+
+Players need the resource pack: without it, they see strange characters in the title and a pink and black square instead of the arrow.
+
+To draw your own menu:
+
+- **The slots** are an image of 162 pixels by 18 for each row, in `textures/gui/`. In the title, `(1)` shows the one of `roost` and `(2)` the one of `breeder`. When you move a letter of `layout`, move its slot in the image too.
+- **The arrow** is an image in `textures/item/`, with the empty arrow and the full one. `custom-model-data: 0` counts from 0 to 100 with the progress, and the file in `items/` chooses the model to show.

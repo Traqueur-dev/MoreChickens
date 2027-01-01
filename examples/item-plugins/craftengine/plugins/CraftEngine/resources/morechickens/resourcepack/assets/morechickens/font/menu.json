@@ -1,0 +1,29 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "(": -1,
+        ")": -162
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "morechickens:gui/roost.png",
+      "height": 54,
+      "ascent": -4,
+      "chars": [
+        "1"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "morechickens:gui/breeder.png",
+      "height": 54,
+      "ascent": -4,
+      "chars": [
+        "2"
+      ]
+    }
+  ]
+}

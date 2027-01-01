@@ -1,0 +1,349 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "white",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/white"
+        }
+      },
+      {
+        "when": "flint",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/flint"
+        }
+      },
+      {
+        "when": "log",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/log"
+        }
+      },
+      {
+        "when": "sand",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/sand"
+        }
+      },
+      {
+        "when": "quartz",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/quartz"
+        }
+      },
+      {
+        "when": "yellow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/yellow"
+        }
+      },
+      {
+        "when": "red",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/red"
+        }
+      },
+      {
+        "when": "green",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/green"
+        }
+      },
+      {
+        "when": "blue",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/blue"
+        }
+      },
+      {
+        "when": "black",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/black"
+        }
+      },
+      {
+        "when": "coal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/coal"
+        }
+      },
+      {
+        "when": "iron",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/iron"
+        }
+      },
+      {
+        "when": "gunpowder",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/gunpowder"
+        }
+      },
+      {
+        "when": "redstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/redstone"
+        }
+      },
+      {
+        "when": "glowstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/glowstone"
+        }
+      },
+      {
+        "when": "string",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/string"
+        }
+      },
+      {
+        "when": "snowball",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/snowball"
+        }
+      },
+      {
+        "when": "brown",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/brown"
+        }
+      },
+      {
+        "when": "orange",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/orange"
+        }
+      },
+      {
+        "when": "pink",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/pink"
+        }
+      },
+      {
+        "when": "light_blue",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/light_blue"
+        }
+      },
+      {
+        "when": "lime",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/lime"
+        }
+      },
+      {
+        "when": "cyan",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/cyan"
+        }
+      },
+      {
+        "when": "gray",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/gray"
+        }
+      },
+      {
+        "when": "purple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/purple"
+        }
+      },
+      {
+        "when": "gold",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/gold"
+        }
+      },
+      {
+        "when": "glass",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/glass"
+        }
+      },
+      {
+        "when": "copper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/copper"
+        }
+      },
+      {
+        "when": "clay",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/clay"
+        }
+      },
+      {
+        "when": "leather",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/leather"
+        }
+      },
+      {
+        "when": "nether_wart",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/nether_wart"
+        }
+      },
+      {
+        "when": "amethyst",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/amethyst"
+        }
+      },
+      {
+        "when": "water",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/water"
+        }
+      },
+      {
+        "when": "lava",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/lava"
+        }
+      },
+      {
+        "when": "light_gray",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/light_gray"
+        }
+      },
+      {
+        "when": "magenta",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/magenta"
+        }
+      },
+      {
+        "when": "diamond",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/diamond"
+        }
+      },
+      {
+        "when": "slime",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/slime"
+        }
+      },
+      {
+        "when": "blaze",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/blaze"
+        }
+      },
+      {
+        "when": "obsidian",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/obsidian"
+        }
+      },
+      {
+        "when": "soul_sand",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/soul_sand"
+        }
+      },
+      {
+        "when": "prismarine_shard",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/prismarine_shard"
+        }
+      },
+      {
+        "when": "emerald",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/emerald"
+        }
+      },
+      {
+        "when": "ender",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/ender"
+        }
+      },
+      {
+        "when": "ghast",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/ghast"
+        }
+      },
+      {
+        "when": "magma",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/magma"
+        }
+      },
+      {
+        "when": "prismarine_crystal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/prismarine_crystal"
+        }
+      },
+      {
+        "when": "xp",
+        "model": {
+          "type": "minecraft:model",
+          "model": "morechickens:block/roost_chicken/xp"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "morechickens:block/roost_chicken/normal"
+    }
+  }
+}

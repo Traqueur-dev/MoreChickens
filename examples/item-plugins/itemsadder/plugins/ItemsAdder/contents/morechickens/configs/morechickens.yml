@@ -5,13 +5,7 @@ items:
   roost:
     name: "&6Roost"
     graphics:
-      textures:
-        north: block/roost_side
-        south: block/roost_side
-        east: block/roost_side
-        west: block/roost_side
-        up: block/roost_top
-        down: block/roost_top
+      model: block/roost
     behaviours:
       block:
         placed_model:
@@ -21,13 +15,7 @@ items:
   breeder:
     name: "&6Breeder"
     graphics:
-      textures:
-        north: block/breeder_side
-        south: block/breeder_side
-        east: block/breeder_side
-        west: block/breeder_side
-        up: block/breeder_top
-        down: block/breeder_top
+      model: block/breeder
     behaviours:
       block:
         placed_model:
@@ -37,13 +25,7 @@ items:
   collector:
     name: "&6Collector"
     graphics:
-      textures:
-        north: block/collector_side
-        south: block/collector_side
-        east: block/collector_side
-        west: block/collector_side
-        up: block/collector_top
-        down: block/collector_top
+      model: block/collector
     behaviours:
       block:
         placed_model:

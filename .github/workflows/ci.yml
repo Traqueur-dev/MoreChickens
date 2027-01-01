@@ -24,21 +24,9 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: |
-            25
-            21
+          java-version: 21
 
       - uses: gradle/actions/setup-gradle@v5
-
-      # Until Ingenia 0.1.0 is on Maven Central. Its build needs a Java 25 too
-      - uses: actions/checkout@v7
-        with:
-          repository: Traqueur-dev/Ingenia
-          ref: 35fc5aff0105616424ddd1ce61f82626c0a06569
-          path: build/ingenia
-      - name: Build Ingenia
-        working-directory: build/ingenia
-        run: ./gradlew publishToMavenLocal
 
       # Compiles both modules, runs the tests and builds the jar
       - name: Build
