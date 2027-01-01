@@ -89,7 +89,7 @@ options:
 
 It is an [item model](https://minecraft.wiki/w/Items_model_definition), `assets/morechickens/items/roost_chicken.json` here. It gets the type of the chicken as the first text of its custom model data, so that one file gives a model to each type. A type that is not in this file looks like a normal chicken: add yours to `cases`.
 
-It looks at the front of the block, or at a free side when the block has no front. The block has to be hollow in the resource pack, otherwise it hides the chicken. Players without the resource pack see a pink and black cube.
+It looks at the front of the block. The blocks of Nexo, Oraxen, ItemsAdder and CraftEngine have none: there, it looks at the player who placed the roost. The block has to be hollow in the resource pack, otherwise it hides the chicken. Players without the resource pack see a pink and black cube.
 
 ## Close the curtains of the breeder
 

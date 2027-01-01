@@ -26,6 +26,9 @@ public final class Keys {
     /** In a chunk, the breeders that close their curtains: their place, then the model. */
     public static final NamespacedKey BREEDERS = key("breeders");
 
+    /** In a chunk, the side that each machine turned to its player when it was placed: their place, then the side. */
+    public static final NamespacedKey FRONTS = key("fronts");
+
     private Keys() {
     }
 

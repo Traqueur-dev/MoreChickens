@@ -49,7 +49,7 @@ public final class ChickenMachines {
         this.plugin = plugin;
         this.items = items;
         this.ingenia = Ingenia.create(plugin);
-        this.shown = new MachineDisplays(plugin, this.ingenia, chickens);
+        this.shown = new MachineDisplays(plugin, this.ingenia, chickens, this::isMachine);
         this.marker = new NamespacedKey(plugin, "machine");
         this.ingenia.registerProcessor("roost", options ->
                 new RoostProcessor(chickens, readOptions(options, RoostOptions.class), this.shown));

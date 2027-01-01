@@ -17,7 +17,9 @@ import org.bukkit.block.data.Directional;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.components.CustomModelDataComponent;
@@ -29,6 +31,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 
 /**
  * Shows what happens inside the machines, when their file gives a model for it: a chicken in each roost that has some, and the
@@ -47,6 +50,7 @@ final class MachineDisplays implements Listener {
     private final Plugin plugin;
     private final Ingenia ingenia;
     private final ChickenManagerImpl chickens;
+    private final Predicate<ItemStack> isMachine;
     private final Map<Block, Shown> machines = new HashMap<>();
     private boolean started;
 
@@ -67,12 +71,15 @@ final class MachineDisplays implements Listener {
     private static final class Shown {
         private final Kind kind;
         private final String model;
+        // The side of the player who placed it, or null when nobody knows
+        private final @Nullable BlockFace front;
         private @Nullable String variant;
         private @Nullable ItemDisplay display;
 
-        private Shown(Kind kind, String model) {
+        private Shown(Kind kind, String model, @Nullable BlockFace front) {
             this.kind = kind;
             this.model = model;
+            this.front = front;
         }
 
         private void hide() {
@@ -83,10 +90,11 @@ final class MachineDisplays implements Listener {
         }
     }
 
-    MachineDisplays(Plugin plugin, Ingenia ingenia, ChickenManagerImpl chickens) {
+    MachineDisplays(Plugin plugin, Ingenia ingenia, ChickenManagerImpl chickens, Predicate<ItemStack> isMachine) {
         this.plugin = plugin;
         this.ingenia = ingenia;
         this.chickens = chickens;
+        this.isMachine = isMachine;
     }
 
     /** To call once the machines are known: before, every machine would look like an ordinary block. */
@@ -119,14 +127,34 @@ final class MachineDisplays implements Listener {
         if (shown == null ? model == null : shown.kind == kind && shown.model.equals(model)) {
             return;
         }
+        this.forget(block);
+        if (model != null) {
+            this.machines.put(block, new Shown(kind, model, savedFront(block)));
+            save(block, kind.key, model);
+        }
+    }
+
+    private void forget(Block block) {
+        Shown shown = this.machines.remove(block);
         if (shown != null) {
             shown.hide();
-            this.machines.remove(block);
-            this.save(block, shown.kind, null);
+            save(block, shown.kind.key, null);
         }
-        if (model != null) {
-            this.machines.put(block, new Shown(kind, model));
-            this.save(block, kind, model);
+    }
+
+    /**
+     * Gives its front to a machine that was just placed. The blocks of the other plugins have none.
+     */
+    void face(Block block, BlockFace front) {
+        // What was there before may still be known
+        this.forget(block);
+        save(block, Keys.FRONTS, front.name());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPlace(BlockPlaceEvent event) {
+        if (event.canBuild() && this.isMachine.test(event.getItemInHand())) {
+            this.face(event.getBlockPlaced(), event.getPlayer().getFacing().getOppositeFace());
         }
     }
 
@@ -146,7 +174,8 @@ final class MachineDisplays implements Listener {
             Machine machine = this.ingenia.at(block);
             if (machine == null) {
                 shown.hide();
-                this.save(block, shown.kind, null);
+                save(block, shown.kind.key, null);
+                save(block, Keys.FRONTS, null);
                 return true;
             }
             this.show(block, shown, this.variant(shown.kind, machine));
@@ -167,7 +196,7 @@ final class MachineDisplays implements Listener {
             shown.hide();
             return;
         }
-        BlockFace front = front(block);
+        BlockFace front = front(block, shown.front);
         // A command can remove it
         if (shown.display == null || !shown.display.isValid()) {
             Location center = block.getLocation().toCenterLocation().setDirection(front.getDirection());
@@ -195,10 +224,13 @@ final class MachineDisplays implements Listener {
         }
     }
 
-    /** The front of the block, or a side that is not hidden when the block has no front. */
-    private static BlockFace front(Block block) {
+    /** The front of the block, or the side it was placed from, or a side that is not hidden. */
+    private static BlockFace front(Block block, @Nullable BlockFace placed) {
         if (block.getBlockData() instanceof Directional directional && SIDES.contains(directional.getFacing())) {
             return directional.getFacing();
+        }
+        if (placed != null) {
+            return placed;
         }
         return SIDES.stream().filter(side -> {
             Block next = block.getRelative(side);
@@ -233,25 +265,36 @@ final class MachineDisplays implements Listener {
         for (NamespacedKey key : saved.getKeys()) {
             String[] place = key.getKey().split("_");
             Block block = chunk.getBlock(Integer.parseInt(place[0]), Integer.parseInt(place[1]), Integer.parseInt(place[2]));
-            this.machines.putIfAbsent(block, new Shown(kind, saved.get(key, PersistentDataType.STRING)));
+            this.machines.putIfAbsent(block, new Shown(kind, saved.get(key, PersistentDataType.STRING), savedFront(block)));
         }
     }
 
-    private void save(Block block, Kind kind, @Nullable String model) {
-        PersistentDataContainer chunk = block.getChunk().getPersistentDataContainer();
-        PersistentDataContainer saved = chunk.getOrDefault(kind.key, PersistentDataType.TAG_CONTAINER,
-                chunk.getAdapterContext().newPersistentDataContainer());
-        NamespacedKey key = new NamespacedKey(kind.key.getNamespace(),
+    private static @Nullable BlockFace savedFront(Block block) {
+        PersistentDataContainer saved = block.getChunk().getPersistentDataContainer().get(Keys.FRONTS, PersistentDataType.TAG_CONTAINER);
+        String front = saved == null ? null : saved.get(place(block), PersistentDataType.STRING);
+        return front == null ? null : BlockFace.valueOf(front);
+    }
+
+    /** The key of a block in the data of its chunk. */
+    private static NamespacedKey place(Block block) {
+        return new NamespacedKey(Keys.ROOSTS.getNamespace(),
                 (block.getX() & 15) + "_" + block.getY() + "_" + (block.getZ() & 15));
-        if (model == null) {
+    }
+
+    private static void save(Block block, NamespacedKey list, @Nullable String value) {
+        PersistentDataContainer chunk = block.getChunk().getPersistentDataContainer();
+        PersistentDataContainer saved = chunk.getOrDefault(list, PersistentDataType.TAG_CONTAINER,
+                chunk.getAdapterContext().newPersistentDataContainer());
+        NamespacedKey key = place(block);
+        if (value == null) {
             saved.remove(key);
         } else {
-            saved.set(key, PersistentDataType.STRING, model);
+            saved.set(key, PersistentDataType.STRING, value);
         }
         if (saved.isEmpty()) {
-            chunk.remove(kind.key);
+            chunk.remove(list);
         } else {
-            chunk.set(kind.key, PersistentDataType.TAG_CONTAINER, saved);
+            chunk.set(list, PersistentDataType.TAG_CONTAINER, saved);
         }
     }
 }
